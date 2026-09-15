@@ -1,49 +1,40 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Archivo_Black, IBM_Plex_Mono } from "next/font/google";
+import { DM_Mono, Inter, Just_Me_Again_Down_Here, Rubik_Mono_One } from "next/font/google";
 import "./globals.css";
 
-const archivo = Archivo({
-  variable: "--font-archivo",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
-
-const archivoBlack = Archivo_Black({
-  variable: "--font-archivo-black",
+// Closest free stand-in for the template's commercial Flux Variable: same heavy,
+// rounded, wide display voice.
+const display = Rubik_Mono_One({
+  variable: "--font-display-face",
   subsets: ["latin"],
   weight: "400",
 });
 
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+});
+
+const dmMono = DM_Mono({
+  variable: "--font-dm-mono",
   subsets: ["latin"],
   weight: ["400", "500"],
 });
 
+const hand = Just_Me_Again_Down_Here({
+  variable: "--font-hand",
+  subsets: ["latin"],
+  weight: "400",
+});
+
 export const metadata: Metadata = {
-  title: "CARLOVSK · Software Engineer",
+  title: "Nudge - Premium Portfolio Template",
   description:
-    "Carlos Gonçalves (carlovsk), software engineer from Brazil. He never fell in love with code. He fell in love with the experience. Code is how he shapes it.",
-  metadataBase: new URL("https://carlovsk.com"),
-  openGraph: {
-    title: "CARLOVSK · Software Engineer",
-    description:
-      "Carlos Gonçalves (carlovsk), software engineer from Brazil. He never fell in love with code. He fell in love with the experience. Code is how he shapes it.",
-    url: "https://carlovsk.com",
-    siteName: "carlovsk",
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "CARLOVSK · Software Engineer",
-    description:
-      "Carlos Gonçalves (carlovsk), software engineer from Brazil. He never fell in love with code. He fell in love with the experience. Code is how he shapes it.",
-  },
+    "Bejaman is a product designer in Chicago who gets excited about making complicated things simple.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0B2B25",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({
@@ -54,7 +45,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${archivo.variable} ${archivoBlack.variable} ${plexMono.variable} antialiased`}
+      className={`${display.variable} ${inter.variable} ${dmMono.variable} ${hand.variable} antialiased`}
     >
       <body>{children}</body>
     </html>
