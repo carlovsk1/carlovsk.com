@@ -1,6 +1,8 @@
 import Link from "next/link";
 import Clock from "@/components/nudge/Clock";
 import Footer from "@/components/nudge/Footer";
+import SplitText from "@/components/nudge/SplitText";
+import StackFade from "@/components/nudge/StackFade";
 import { Arrow, Cursor, Frame, Nav, Polaroid, Ruler, Sticky, Underline } from "@/components/nudge/chrome";
 import { PROJECTS, SKILLS } from "@/lib/nudge";
 
@@ -40,7 +42,7 @@ export default function Home() {
 
           <div>
             <Frame className="hero-name">
-              <h1 className="display display--xl">Bejaman</h1>
+              <SplitText as="h1" className="display display--xl" text="Bejaman" />
             </Frame>
           </div>
 
@@ -61,7 +63,7 @@ export default function Home() {
             style={{ right: "9%", top: 520 }}
           />
 
-          <div className="hero-note tag-pair" style={{ left: "12%", top: 520 }}>
+          <div className="hero-note tag-pair drift" style={{ left: "12%", top: 520 }}>
             <span
               className="pointer-tag"
               style={
@@ -79,7 +81,7 @@ export default function Home() {
             </span>
           </div>
 
-          <div className="hero-note tag-pair" style={{ right: "14%", top: 500 }}>
+          <div className="hero-note tag-pair drift-b" style={{ right: "14%", top: 500 }}>
             <span style={{ transform: "rotate(-14deg)" }}>
               <Cursor color="#e01e5a" />
             </span>
@@ -100,11 +102,12 @@ export default function Home() {
             <img className="inline-mark" src="/nudge/icon-flower-pink.svg" alt="" />.
           </p>
 
-          <Link href="/contact" className="btn-primary" style={{ marginTop: 40 }}>
+          <Link href="/contact" className="btn-primary frame frame--hover" style={{ marginTop: 40 }}>
             <i>
               <Arrow size={16} />
             </i>
             Contact me
+            <span className="handle-b" aria-hidden />
           </Link>
         </section>
 
@@ -172,11 +175,9 @@ export default function Home() {
             <div style={{ display: "flex", justifyContent: "center" }}>
               <Underline width={140} />
             </div>
-            <h2 className="display display--lg" style={{ marginTop: 18 }}>
-              Featured
-              <br />
-              Works
-            </h2>
+            <div style={{ marginTop: 18 }}>
+              <SplitText as="h2" className="display display--lg" text={"Featured\nWorks"} />
+            </div>
             <Sticky
               color="#f6e3af"
               rotate={-3}
@@ -187,6 +188,7 @@ export default function Home() {
             </Sticky>
           </div>
 
+          <StackFade />
           <div className="stack">
             {PROJECTS.map((p, i) => (
               <article
@@ -200,7 +202,7 @@ export default function Home() {
                     <p className="proj-date">{p.date}</p>
                     <h3 className="proj-title">{p.title}</h3>
                     <p className="proj-blurb">{p.blurb}</p>
-                    <Link href="/case-study" className="proj-link">
+                    <Link href="/case-study" className="proj-link" data-cursor="Open">
                       View project
                       <Arrow />
                     </Link>

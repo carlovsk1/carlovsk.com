@@ -1,6 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Mono, Inter, Just_Me_Again_Down_Here, Rubik_Mono_One } from "next/font/google";
+import Script from "next/script";
+import Cursor from "@/components/nudge/Cursor";
+import Preloader from "@/components/nudge/Preloader";
 import "./globals.css";
+
+/* Runs before first paint so the page is hidden for the boot sequence instead of
+   flashing and then hiding. Without JS, or with reduced motion, nothing happens
+   and the site renders straight away. */
+const BOOT = `try{if(matchMedia('(prefers-reduced-motion: no-preference)').matches)document.documentElement.dataset.boot='1'}catch(e){}`;
 
 // Closest free stand-in for the template's commercial Flux Variable: same heavy,
 // rounded, wide display voice.
@@ -45,9 +53,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      // The boot script sets data-boot before React hydrates.
+      suppressHydrationWarning
       className={`${display.variable} ${inter.variable} ${dmMono.variable} ${hand.variable} antialiased`}
     >
-      <body>{children}</body>
+      <body>
+        <Script id="boot" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: BOOT }} />
+        {children}
+        <Preloader />
+        <Cursor />
+      </body>
     </html>
   );
 }

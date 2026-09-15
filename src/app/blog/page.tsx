@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Footer from "@/components/nudge/Footer";
+import SplitText from "@/components/nudge/SplitText";
 import { Nav, Ruler } from "@/components/nudge/chrome";
 import { POSTS } from "@/lib/nudge";
 
@@ -15,7 +16,7 @@ export default function Blog() {
       <Ruler />
 
       <main className="shell" style={{ paddingTop: "clamp(50px, 7vw, 110px)" }}>
-        <h1 className="display display--lg">Journal</h1>
+        <SplitText as="h1" className="display display--lg" text="Journal" />
 
         <div className="posts">
           {POSTS.map((post) => (
@@ -23,6 +24,7 @@ export default function Blog() {
               key={post.slug}
               href={`/blog/${post.slug}`}
               className="post reveal"
+              data-cursor="See"
               style={{ "--tint": post.tint } as React.CSSProperties}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}

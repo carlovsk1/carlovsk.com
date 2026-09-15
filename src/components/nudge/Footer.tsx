@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SplitText from "./SplitText";
 import { Bolt, Chevrons } from "./chrome";
 
 /* The mascot: a quatrefoil drawn as four 270-degree arcs, with two eyes. */
@@ -37,7 +38,7 @@ export default function Footer() {
           <Blob />
         </div>
         <div>
-          <h2 className="display display--md">Let&apos;s Talk</h2>
+          <SplitText as="h2" className="display display--md" text="Let's Talk" />
           <p>
             I&apos;m most energized by projects where I can dig into complex problems, collaborate
             with smart people, and ship things that genuinely improve someone&apos;s day.
@@ -66,7 +67,12 @@ export default function Footer() {
       </div>
 
       <div className="shell">
-        <Link href="/contact" className="contact-banner reveal" style={{ marginTop: -24 }}>
+        <Link
+          href="/contact"
+          className="contact-banner reveal"
+          data-cursor="Say hi"
+          style={{ marginTop: -24 }}
+        >
           <Bolts />
           <span className="contact-btn">
             <i>

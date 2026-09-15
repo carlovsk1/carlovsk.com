@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Footer from "@/components/nudge/Footer";
+import SplitText from "@/components/nudge/SplitText";
 import { Cursor, Frame, HandArrow, Nav, Polaroid, Ruler, Sticky } from "@/components/nudge/chrome";
 import { PRINCIPLES, TIMELINE } from "@/lib/nudge";
 
@@ -34,9 +35,9 @@ export default function About() {
       <Ruler />
 
       <main className="shell" style={{ paddingTop: "clamp(50px, 7vw, 110px)" }}>
-        <h1 className="display display--lg" style={{ marginBottom: "clamp(40px, 5vw, 80px)" }}>
-          About
-        </h1>
+        <div style={{ marginBottom: "clamp(40px, 5vw, 80px)" }}>
+          <SplitText as="h1" className="display display--lg" text="About" />
+        </div>
 
         <div className="about-layout">
           <nav className="about-rail" aria-label="Sections">
