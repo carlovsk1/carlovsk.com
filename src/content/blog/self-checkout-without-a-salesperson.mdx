@@ -1,0 +1,74 @@
+export const metadata = {
+  title: "Self-Checkout Without a Salesperson",
+  summary: "Letting clients buy a high-ticket tax study on their own, and closing every way that could take their money and give nothing back.",
+  date: "2026-11-16",
+  project: "R.E. Cost Seg",
+  cover: {
+    src: "/images/blog/self-checkout-without-a-salesperson-cover.png",
+    alt: "An estimate in the R.E. Cost Seg app for a sample property, with the estimated tax savings and the choice to book a meeting or pick a study",
+  },
+  tint: "#FBD3E2",
+  icon: "/nudge/icon-hourglass-pink.png",
+};
+
+A cost segregation study is usually sold on a call. At R.E. Cost Seg a client can also read an estimate, pick a study and pay, without talking to anyone. Selling that way wasn't my decision: the old Bubble app already did it. My job was to build it into the new app, close every way it could take someone's money and give nothing back, and then find out where clients should pay. This November an experiment answered that: our own payment page beat Stripe's hosted one, and every client card and bank debit purchase now goes through it.
+
+## Who is buying
+
+The user stories describe the buyer plainly. They have "likely never bought this kind of report before," and they are "a layperson when it comes to fiscal terminology." Nobody is on the call to explain anything.
+
+So trust has to come from the product. The estimate shows up right after the client describes the property, with no email gate and no signup. It can be shared with their accountant. When a property qualifies for two kinds of study, both sit side by side with the differences spelled out.
+
+The stories also set the bar for everything after: "Every step has to also work when the user leaves and comes back, when payment confirmation lags, when something fails, or when they re-enter the flow with an email that already has an account." That sentence ended up deciding most of the work.
+
+## The flow, in order
+
+1. The client describes the property and reads the estimate.
+2. They pick the study they want.
+3. They pay by card or by bank debit.
+4. A success page follows the order as it happens: payment received, study created, sign-in code emailed, study opened.
+5. They type a 6-digit code from their email, in the same tab, and land in the study questionnaire.
+
+I wrote the first version in May, on top of the Stripe payments layer Alexandre had built. On its last day I changed one step. The plan was to sign the buyer in with a magic link after paying. I replaced it with an emailed code, because a link "is fragile: single-use link races, cookie/session edge cases, cross-device email, and a generally bad UX." A code typed into the tab the buyer is already looking at has none of those problems.
+
+## Telling the truth while money moves
+
+Stripe sends the buyer back to us in about a second, but the confirmation that they paid arrives a few seconds later, from Stripe's servers to ours. A success page that simply waited would look broken. Ours reads the order's real status and walks through each step as it completes. If Stripe is slow, it says so, and it tells the client their card "was charged at most once."
+
+That promise has to be true in the code, too. Stripe can deliver the same confirmation more than once, so before doing anything, the handler asks the invoice whether this already happened:
+
+```ts
+// Idempotent replay short-circuit: `paid` means a previous delivery already
+// ran; `processing` means this very event was already handled.
+if (invoice.status === "paid" || invoice.status === "processing") {
+  return { success: true, data: { source: "self_serve", processed: false } };
+}
+```
+
+The same idea runs through the rest of the flow. A double click, or switching studies halfway through, reuses an open checkout only if it charges exactly what this click would charge. Otherwise the old one is expired. An endpoint that accepted a caller's word about a payment now asks Stripe first, and refuses on a mismatch. Guessing the sign-in code that opens a buyer's account is throttled per session.
+
+## Money that isn't there yet
+
+Cards were the only option at launch. In June I added bank debit, which changes everything about timing. The buyer authorizes the debit at checkout, and the money arrives three to six business days later, or doesn't.
+
+<Aside>A card payment is settled in seconds. A bank debit is a promise, and it can still fail days after the client already has what they bought.</Aside>
+
+By August the two ways of buying disagreed about that window. The self-checkout delivered the study as soon as the debit was authorized. Purchases that came through a proposal held the study back until the money settled. I wrote one rule, "Committed money delivers the work," and made both pipelines read it, "so the two cannot drift again." The next day I found the Form 3115 sold on the same invoice still waited for settlement. "A client in 'payment processing' therefore held half of what they bought." It now arrives with the study.
+
+Rodrigo designed the last piece: releasing access to the client's work the moment the debit is authorized on the paths that still waited, with a rule of his own, "the gate that protects revenue is delivery, not access." Stripe announces that moment once, so I added an hourly check that catches an announcement we failed to process.
+
+Then the other half: what happens when the debit bounces. The first version treated a bounce as the end of the study. Now "a bounced debit is a pending payment, not an ended study." Only that charge's money is unwound, the study stays alive, checkout reopens, and the payer is told what happened and how to retry. Alexandre made sure a bank transfer that hasn't landed releases nothing, and Pedro closed the race where the success page and the confirmation both tried to settle the same card payment.
+
+## The experiment
+
+Clients who paid by bank debit had to verify their bank account on every purchase, because nothing was ever saved. Stripe's hosted checkout "saves and prefills a card, but never a bank account." So I built our own payment page, `/pay`, on Stripe's embeddable form, where a returning client's account is already there.
+
+Swapping where every client pays is not something to do on a hunch, so it ran as an experiment: half the clients on Stripe's page, half on ours. The split was by client record, not by browser, because one client reaches the same purchase from an estimate link, the portal and a proposal email, sometimes on different devices. "A visitor id would split that person in two."
+
+A purchase was counted from the server, when Stripe confirmed the money, never from a browser that might close early. The event carried the payment method and the path, and never an amount. While it ran I fixed three counting mistakes, including bank debits counted twice, and added Apple Pay and Google Pay buttons to our page so both sides offered the same options. The analytics underneath were already set up, since September, to strip estimate ids, payment session ids, names and emails from every URL it records.
+
+The experiment launched on October 23 and ended on November 10. "The embedded arm won." The losing side, about 4,000 lines of it, was deleted the same day.
+
+## What I'd keep
+
+The first version took under two weeks. The months after were spent on one question, asked over and over: if this step fails right here, does the client end up with their money gone and nothing to show for it? Every fix in this post is an answer to that question for one more place in the flow.
