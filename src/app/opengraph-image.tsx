@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { loadArchivoBlack } from "@/lib/og-font";
 import { PAL } from "@/lib/palette";
 
 export const alt = "CARLOVSK · Product Engineer";
@@ -13,22 +14,8 @@ const FACES = [PAL.leaf, PAL.leaf, PAL.sand, PAL.yellow, PAL.blue, PAL.leaf, PAL
 // Deterministic so the card is byte-identical across rebuilds.
 const hash = (n: number) => (n * 2654435761) % 4294967296;
 
-// Satori cannot read woff2, so ask Google for the truetype variant with a legacy UA.
-async function archivoBlack(): Promise<ArrayBuffer | null> {
-  try {
-    const css = await fetch("https://fonts.googleapis.com/css2?family=Archivo+Black", {
-      headers: { "User-Agent": "Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko" },
-    }).then((r) => r.text());
-    const url = css.match(/src: url\((.+?)\)/)?.[1];
-    if (!url) return null;
-    return await fetch(url).then((r) => r.arrayBuffer());
-  } catch {
-    return null;
-  }
-}
-
 export default async function Image() {
-  const font = await archivoBlack();
+  const font = await loadArchivoBlack();
 
   return new ImageResponse(
     (
