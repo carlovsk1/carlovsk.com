@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { notFound } from "next/navigation";
 import { loadArchivoBlack } from "@/lib/og-font";
-import { getPost } from "@/lib/posts";
+import { getPost, getPosts } from "@/lib/posts";
 
 export const alt = "A post on the Carlovsk blog";
 export const size = { width: 1200, height: 630 };
@@ -11,6 +11,10 @@ const INK = "#111212";
 const BLUE = "#0099ff";
 const GRID = "rgba(17, 18, 18, 0.07)";
 const PAD = 64;
+
+export async function generateStaticParams() {
+  return (await getPosts()).map(({ slug }) => ({ slug }));
+}
 
 function Handle({ x, y }: { x: "left" | "right"; y: "top" | "bottom" }) {
   return (
