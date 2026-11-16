@@ -158,7 +158,7 @@ export default function Home() {
           </ul>
         </section>
 
-        <section className="shell" style={{ paddingTop: "clamp(40px, 6vw, 90px)" }}>
+        <section id="featured-works" className="shell" style={{ paddingTop: "clamp(40px, 6vw, 90px)" }}>
           <div style={{ textAlign: "center" }}>
             <p className="hand">explore my work!</p>
             <div style={{ display: "flex", justifyContent: "center" }}>

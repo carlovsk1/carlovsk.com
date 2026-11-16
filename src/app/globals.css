@@ -1298,6 +1298,230 @@ a {
   line-height: 1.4;
 }
 
+/* ---------- post ---------- */
+
+.display--post {
+  font-size: clamp(36px, 6.4vw, 96px);
+  line-height: 0.88;
+}
+
+.post {
+  max-width: 1100px;
+  margin-inline: auto;
+}
+
+.post-head {
+  margin-top: clamp(48px, 7vw, 100px);
+}
+
+.post-head .display {
+  margin-top: 18px;
+  overflow-wrap: anywhere;
+}
+
+.post-summary {
+  max-width: 640px;
+  margin-top: 18px;
+}
+
+.post-cover {
+  margin-top: clamp(36px, 5vw, 64px);
+}
+
+.post-cover > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.type-cover {
+  container-type: inline-size;
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 16 / 9;
+  padding: clamp(16px, 4cqi, 48px);
+  background: var(--tint);
+}
+
+.type-cover .display {
+  font-size: clamp(24px, 8cqi, 104px);
+  line-height: 0.9;
+  overflow-wrap: anywhere;
+}
+
+/* The reading column. */
+.post-body {
+  max-width: 680px;
+  margin: clamp(48px, 6vw, 80px) auto 0;
+  font-size: clamp(17px, 0.5vw + 15px, 19px);
+  line-height: 1.65;
+}
+
+.post-body > * + * {
+  margin-top: 1.1em;
+}
+
+.post-body h2 {
+  margin-top: 2.2em;
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.post-body h3 {
+  margin-top: 1.8em;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.post-body h2 + *,
+.post-body h3 + * {
+  margin-top: 0.6em;
+}
+
+.post-body a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.post-body a:hover {
+  color: var(--blue);
+}
+
+.post-body ul,
+.post-body ol {
+  padding-left: 1.3em;
+}
+
+.post-body ul {
+  list-style: disc;
+}
+
+.post-body ol {
+  list-style: decimal;
+}
+
+.post-body li + li {
+  margin-top: 0.4em;
+}
+
+.post-body blockquote {
+  padding-left: 20px;
+  border-left: 3px solid var(--ink);
+  font-size: 22px;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+.post-body code {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: #f1f1f1;
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  overflow-wrap: anywhere;
+}
+
+.post-body pre {
+  overflow-x: auto;
+  padding: 20px 22px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.post-body pre code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+  overflow-wrap: normal;
+}
+
+.post-shot {
+  margin-block: 2.2em;
+}
+
+.post-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.post-shot figcaption {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.post-aside {
+  font-size: 16px;
+}
+
+.post-aside > p + p {
+  margin-top: 0.6em;
+}
+
+/* Past this the margin beside the column is wide enough to carry the note. */
+@media (min-width: 1200px) {
+  .post-body > .post-aside {
+    float: right;
+    clear: right;
+    width: 200px;
+    margin: 0.4em -232px 1em 0;
+  }
+}
+
+.post-end {
+  clear: both;
+  max-width: 680px;
+  margin: clamp(64px, 8vw, 120px) auto 0;
+  padding-top: 28px;
+  border-top: 1px solid var(--ink);
+}
+
+.post-built {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.post-built:hover {
+  color: var(--blue);
+}
+
+.post-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.post-nav a {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.post-nav a:hover {
+  color: var(--blue);
+}
+
+.post-nav-older {
+  grid-column: 2;
+  text-align: right;
+}
+
 /* ---------- about page ---------- */
 
 .about-rail {
