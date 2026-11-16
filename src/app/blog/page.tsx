@@ -1,14 +1,19 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
+import Link from "next/link";
+import TypeCover from "@/components/blog/TypeCover";
 import Footer from "@/components/nudge/Footer";
 import SplitText from "@/components/nudge/SplitText";
 import { Nav, Ruler } from "@/components/nudge/chrome";
-import { POSTS } from "@/lib/nudge";
+import { formatPostDate, getPosts } from "@/lib/posts";
 
 export const metadata: Metadata = {
   title: "Blog - Carlovsk",
 };
 
-export default function Blog() {
+export default async function Blog() {
+  const posts = await getPosts();
+
   return (
     <>
       <Nav active="/blog" />
@@ -20,35 +25,43 @@ export default function Blog() {
           <SplitText as="h1" className="display display--page" text="Blog" />
         </div>
         <p className="hand" style={{ marginTop: 14 }}>
-          notes on what I&apos;m building. first ones landing soon!
+          the decisions behind work that shipped
         </p>
 
         <div className="folders">
-          {POSTS.map((post) => (
-            <article
+          {posts.map((post) => (
+            <Link
               key={post.slug}
+              href={`/blog/${post.slug}`}
               className="folder reveal"
-              style={{ "--tint": post.tint } as React.CSSProperties}
+              style={{ "--tint": post.tint } as CSSProperties}
             >
               <div className="folder-top">
                 <div className="folder-date">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={post.icon} alt="" />
-                  {post.date}
+                  {formatPostDate(post.date)}
                 </div>
                 <div className="folder-slope" aria-hidden />
               </div>
 
               <div className="folder-img">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={post.image} alt={post.alt} />
+                {post.cover ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={post.cover.src} alt={post.cover.alt} />
+                ) : (
+                  <TypeCover title={post.title} tint={post.tint} />
+                )}
               </div>
 
               <div className="folder-cap">
+                <p className="mono-label folder-meta">
+                  {post.project} · {post.minutes} min
+                </p>
                 <h3>{post.title}</h3>
-                <p>{post.blurb}</p>
+                <p>{post.summary}</p>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
       </main>

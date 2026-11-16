@@ -15,7 +15,7 @@ export const PROJECTS = [
   {
     date: "Since 2026",
     title: "R.E. Cost Seg",
-    blurb: "Cost segregation is bought on a call with a salesperson. I shipped self-checkout for it anyway.",
+    blurb: "I built Make Core, the engine that replaced Make and Zapier, and led the move of every client out of Bubble.",
     tags: ["Next.js", "TypeScript", "Supabase"],
     image: "/images/projects/recs-workflows.png",
     alt: "Make Core workflow health surface, showing run volume, failure rate, p95 duration and per-workflow activity sparklines",
@@ -60,40 +60,6 @@ export const BUILDS = [
   "a marketing OS for 30k users",
   "an AI assistant builder",
   "my own flashcard startup",
-];
-
-/* Planned posts. The cards stay unlinked until /blog/[slug] exists. */
-export const POSTS = [
-  {
-    slug: "rebuilding-a-bubble-saas-in-nextjs",
-    title: "Rebuilding a Bubble SaaS in Next.js",
-    blurb: "What survives a rewrite, when the product already has customers depending on the old one.",
-    date: "Coming soon",
-    image: "/images/projects/recs-estimate.png",
-    alt: "Client estimate screen showing projected tax savings and a depreciation comparison table",
-    icon: "/nudge/icon-flower-green.png",
-    tint: "#D9F2E4",
-  },
-  {
-    slug: "the-agent-core-behind-aros",
-    title: "The Agent Core Behind arOS",
-    blurb: "The layer 30,000 users never see, and every other feature in the product leans on.",
-    date: "Coming soon",
-    image: "/images/projects/aros.webp",
-    alt: "The arOS agent builder open on a laptop",
-    icon: "/nudge/icon-clover-yellow.png",
-    tint: "#FBEBC6",
-  },
-  {
-    slug: "zero-to-a-thousand-students",
-    title: "Zero to a Thousand Students",
-    blurb: "Founding a flashcard product, and finding the first thousand people willing to study with it.",
-    date: "Coming soon",
-    image: "/images/projects/fixaai.png",
-    alt: "The FixaAí deck screen open on a laptop",
-    icon: "/nudge/icon-hourglass-pink.png",
-    tint: "#FBD3E2",
-  },
 ];
 
 export const SKILLS = [

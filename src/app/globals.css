@@ -1298,6 +1298,21 @@ a {
   line-height: 1.4;
 }
 
+.folder-cap .folder-meta {
+  max-width: none;
+  margin: 0 0 8px;
+  font-size: 12px;
+}
+
+.folder:hover .folder-cap h3 {
+  color: var(--blue);
+}
+
+.folder-img .type-cover {
+  height: 100%;
+  aspect-ratio: auto;
+}
+
 /* ---------- post ---------- */
 
 .display--post {
