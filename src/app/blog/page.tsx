@@ -1,51 +1,59 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Footer from "@/components/nudge/Footer";
 import SplitText from "@/components/nudge/SplitText";
 import { Nav, Ruler } from "@/components/nudge/chrome";
 import { POSTS } from "@/lib/nudge";
 
 export const metadata: Metadata = {
-  title: "Journal - Nudge",
+  title: "Blog - Carlovsk",
 };
 
 export default function Blog() {
   return (
     <>
       <Nav active="/blog" />
-      <Ruler />
 
-      <main className="shell" style={{ paddingTop: "clamp(50px, 7vw, 110px)" }}>
-        <SplitText as="h1" className="display display--lg" text="Journal" />
+      <main className="shell" style={{ paddingTop: 48 }}>
+        <Ruler />
 
-        <div className="posts">
+        <div style={{ marginTop: "clamp(48px, 7vw, 100px)" }}>
+          <SplitText as="h1" className="display display--page" text="Blog" />
+        </div>
+        <p className="hand" style={{ marginTop: 14 }}>
+          notes on what I&apos;m building. first ones landing soon!
+        </p>
+
+        <div className="folders">
           {POSTS.map((post) => (
-            <Link
+            <article
               key={post.slug}
-              href={`/blog/${post.slug}`}
-              className="post reveal"
-              data-cursor="See"
+              className="folder reveal"
               style={{ "--tint": post.tint } as React.CSSProperties}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={post.image} alt={post.alt} />
-              <div className="post-meta">
-                <i>
+              <div className="folder-top">
+                <div className="folder-date">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={post.icon} alt="" />
-                </i>
-                <div>
-                  <h3>{post.title}</h3>
-                  <time>{post.date}</time>
+                  {post.date}
                 </div>
+                <div className="folder-slope" aria-hidden />
               </div>
-            </Link>
+
+              <div className="folder-img">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={post.image} alt={post.alt} />
+              </div>
+
+              <div className="folder-cap">
+                <h3>{post.title}</h3>
+                <p>{post.blurb}</p>
+              </div>
+            </article>
           ))}
         </div>
       </main>
 
       <Footer />
-      <Ruler bottom />
     </>
   );
 }

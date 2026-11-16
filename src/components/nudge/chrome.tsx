@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
-import { NAV } from "@/lib/nudge";
+import { EMAIL, NAV } from "@/lib/nudge";
 
 /* ---------- icons ---------- */
 
@@ -19,13 +19,16 @@ const ICONS: Record<string, ReactNode> = {
   about: (
     <path d="M7 0h2v5.2l3.7-3.7 1.4 1.4L10.4 6.7H16v2h-5.6l3.7 3.7-1.4 1.4L9 10.1V16H7v-5.9l-3.7 3.7-1.4-1.4L5.6 8.7H0v-2h5.6L1.9 3 3.3 1.6 7 5.2z" />
   ),
-  case: <path d="M0 2h7v5H0zM9 2h7v5H9zM0 9h7v5H0zM9 9h7v5H9z" />,
-  services: (
-    <path d="M8 0a4 4 0 0 1 2.6 7 4 4 0 1 1-5.2 0A4 4 0 0 1 8 0zm0 9.2a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8z" />
-  ),
   journal: <path d="M7 16V9L1 1h4l3 4.4L11 1h4L9 9v7z" />,
-  play: <path d="M0 11h4v5H0zM6 6h4v10H6zM12 0h4v16h-4z" />,
 };
+
+export function Bars() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden>
+      <path d="M0 11h4v5H0zM6 6h4v10H6zM12 0h4v16h-4z" />
+    </svg>
+  );
+}
 
 export function NavIcon({ name }: { name: string }) {
   return (
@@ -59,14 +62,6 @@ export function Chevrons() {
   );
 }
 
-export function Bolt() {
-  return (
-    <svg width="13" height="14" viewBox="0 0 12 14" fill="#36c5f0" aria-hidden>
-      <path d="M7 0 0 8h4l-1 6 7-8H6z" />
-    </svg>
-  );
-}
-
 /* A collaborator's cursor, pointing at whatever it is parked next to. */
 export function Cursor({ color = "#e01e5a", flip = false }: { color?: string; flip?: boolean }) {
   return (
@@ -85,10 +80,21 @@ export function Cursor({ color = "#e01e5a", flip = false }: { color?: string; fl
 
 /* ---------- nav ---------- */
 
+/* The canvas ruler the template runs under the nav on inner pages. */
+export function Ruler() {
+  return (
+    <div className="ruler" aria-hidden>
+      {Array.from({ length: 19 }, (_, i) => (
+        <span key={i}>{i * 100}</span>
+      ))}
+    </div>
+  );
+}
+
 export function Nav({ active }: { active: string }) {
   return (
     <header className="nav">
-      <Link href="/" className="nav-logo" aria-label="Nudge home">
+      <Link href="/" className="nav-logo" aria-label="Carlovsk home">
         <Rainbow />
       </Link>
       <nav className="nav-links" aria-label="Main">
@@ -105,42 +111,18 @@ export function Nav({ active }: { active: string }) {
         ))}
       </nav>
       <div className="nav-right">
-        <span className="avatar" aria-hidden>
-          EM
-        </span>
-        <span className="avatar" aria-hidden>
-          PH
-        </span>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="avatar" src="/nudge/portrait-smiling.png" alt="" width={28} height={28} />
-        <Link href="/contact" className="nav-cta">
+        <img className="avatar" src="/nudge/portrait.jpg" alt="" width={28} height={28} />
+        <a href={`mailto:${EMAIL}`} className="nav-cta">
           <Heart />
           Contact
-        </Link>
+        </a>
       </div>
     </header>
   );
 }
 
 /* ---------- canvas ---------- */
-
-export function Ruler({ bottom = false }: { bottom?: boolean }) {
-  const ticks = Array.from({ length: 29 }, (_, i) => i * 50);
-  return (
-    <div className={bottom ? "ruler ruler--bottom" : "ruler"} aria-hidden>
-      {ticks.map((t) => (
-        <span key={t} className="ruler-tick" style={{ left: t }} />
-      ))}
-      {ticks
-        .filter((t) => t % 100 === 0)
-        .map((t) => (
-          <span key={`n${t}`} className="ruler-num" style={{ left: t }}>
-            {t}
-          </span>
-        ))}
-    </div>
-  );
-}
 
 export function Frame({
   children,

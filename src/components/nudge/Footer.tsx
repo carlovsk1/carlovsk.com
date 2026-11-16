@@ -1,6 +1,6 @@
-import Link from "next/link";
 import SplitText from "./SplitText";
-import { Bolt, Chevrons } from "./chrome";
+import { Chevrons } from "./chrome";
+import { EMAIL, SOCIALS } from "@/lib/nudge";
 
 /* The mascot: a quatrefoil drawn as four 270-degree arcs, with two eyes. */
 function Blob() {
@@ -40,35 +40,16 @@ export default function Footer() {
         <div>
           <SplitText as="h2" className="display display--md" text="Let's Talk" />
           <p>
-            I&apos;m most energized by projects where I can dig into complex problems, collaborate
-            with smart people, and ship things that genuinely improve someone&apos;s day.
+            I&apos;m at my best on products that have to go live and hold up: a SaaS that has to
+            take money safely, a flow that has to survive real users. If that is what you are
+            building, write to me.
           </p>
         </div>
       </section>
 
-      <div className="shell" style={{ display: "flex", justifyContent: "flex-start" }}>
-        <div className="comment" style={{ marginLeft: "6%" }}>
-          <p className="comment-head">Comment</p>
-          <div className="comment-body">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/nudge/portrait-smiling.png" alt="" width={40} height={40} />
-            <div>
-              <b>Bejaman</b>
-              <p>
-                Open to contract work, full-time roles, and interesting conversations about hard
-                design problems.
-              </p>
-              <span className="comment-react">
-                <Bolt />1
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-
       <div className="shell">
-        <Link
-          href="/contact"
+        <a
+          href={`mailto:${EMAIL}`}
           className="contact-banner reveal"
           data-cursor="Say hi"
           style={{ marginTop: -24 }}
@@ -83,11 +64,18 @@ export default function Footer() {
               <Chevrons />
             </i>
           </span>
-        </Link>
+        </a>
 
         <div className="site-end">
-          <span>Nudge, a portfolio template</span>
-          <span>Bejaman, Chicago IL</span>
+          <span>Carlos Henrique, Porto Seguro BA</span>
+          <span style={{ display: "flex", gap: 18 }}>
+            {SOCIALS.map((s) => (
+              <a key={s.label} href={s.href} target="_blank" rel="noreferrer">
+                {s.label}
+              </a>
+            ))}
+            <a href={`mailto:${EMAIL}`}>Email</a>
+          </span>
         </div>
       </div>
     </>

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Mono, Inter, Just_Me_Again_Down_Here, Rubik_Mono_One } from "next/font/google";
+import { DM_Mono, Inter, Just_Me_Again_Down_Here } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import Cursor from "@/components/nudge/Cursor";
 import Preloader from "@/components/nudge/Preloader";
@@ -10,12 +11,12 @@ import "./globals.css";
    and the site renders straight away. */
 const BOOT = `try{if(matchMedia('(prefers-reduced-motion: no-preference)').matches)document.documentElement.dataset.boot='1'}catch(e){}`;
 
-// Closest free stand-in for the template's commercial Flux Variable: same heavy,
-// rounded, wide display voice.
-const display = Rubik_Mono_One({
+// Closest free stand-in for the template's commercial Flux Variable: rounded,
+// modular, techno caps. Technor by ITF, free under the Fontshare license.
+const display = localFont({
+  src: "./fonts/Technor-Black.woff2",
   variable: "--font-display-face",
-  subsets: ["latin"],
-  weight: "400",
+  weight: "900",
 });
 
 const inter = Inter({
@@ -36,9 +37,10 @@ const hand = Just_Me_Again_Down_Here({
 });
 
 export const metadata: Metadata = {
-  title: "Nudge - Premium Portfolio Template",
+  metadataBase: new URL("https://carlovsk.com"),
+  title: "Carlovsk - Product Engineer",
   description:
-    "Bejaman is a product designer in Chicago who gets excited about making complicated things simple.",
+    "Product engineer building SaaS end to end. Seven years shipping with Bubble, Supabase, n8n and Next.js, picking the right tool by what each problem needs.",
 };
 
 export const viewport: Viewport = {

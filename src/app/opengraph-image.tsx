@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { PAL } from "@/lib/palette";
 
-export const alt = "CARLOVSK · Software Engineer";
+export const alt = "CARLOVSK · Product Engineer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -109,7 +109,7 @@ export default async function Image() {
               color: "rgba(244,237,224,0.82)",
             }}
           >
-            Software engineer. He never fell in love with code. He fell in love with the experience.
+            Product engineer. I never fell in love with code. I fell in love with the experience.
           </div>
         </div>
       </div>

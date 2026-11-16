@@ -61,14 +61,44 @@ a {
 /* ---------- shell ---------- */
 
 .shell {
-  max-width: 1440px;
+  max-width: 1800px;
   margin: 0 auto;
   padding-inline: var(--gutter);
 }
 
-.wide {
-  max-width: 1440px;
-  margin: 0 auto;
+/* ---------- ruler ---------- */
+
+.ruler {
+  display: flex;
+  overflow: hidden;
+  height: 26px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: #a6a6a6;
+}
+
+.ruler span {
+  position: relative;
+  flex: none;
+  width: 100px;
+  height: 100%;
+  padding: 4px 0 0 6px;
+  /* minor ticks every 10px, running along the bottom edge */
+  background-image: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px 10px);
+  background-size: 100% 4px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+}
+
+.ruler span::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  height: 9px;
+  background: #c9c9c9;
 }
 
 /* ---------- nav ---------- */
@@ -170,37 +200,6 @@ a {
   color: var(--paper);
 }
 
-/* ---------- ruler ---------- */
-
-.ruler {
-  position: relative;
-  height: 28px;
-  border-bottom: 1px solid var(--line);
-  overflow: hidden;
-}
-
-.ruler-tick {
-  position: absolute;
-  top: 0;
-  width: 1px;
-  height: 7px;
-  background: #c9c9c9;
-}
-
-.ruler-num {
-  position: absolute;
-  top: 10px;
-  transform: translateX(-50%);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: #9a9a9a;
-}
-
-.ruler--bottom {
-  border-bottom: 0;
-  border-top: 1px solid var(--line);
-}
-
 /* ---------- canvas primitives ---------- */
 
 /* Selection frame, the blue box a design tool draws around a selected layer. */
@@ -273,7 +272,7 @@ a {
 
 .sticky--tape {
   padding: 12px 18px;
-  font-size: 15px;
+  font-size: 14px;
 }
 
 /* Hand-written annotation */
@@ -338,14 +337,19 @@ a {
 
 .display {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 900;
   line-height: 0.92;
-  letter-spacing: -0.03em;
   text-transform: uppercase;
 }
 
 .display--xl {
-  font-size: clamp(32px, 7vw, 100px);
+  font-size: clamp(40px, 12vw, 230px);
+}
+
+/* Page titles, the full-height display of an inner page. */
+.display--page {
+  font-size: clamp(56px, 11vw, 150px);
+  line-height: 0.8;
 }
 
 .display--lg {
@@ -357,7 +361,7 @@ a {
 }
 
 .lede {
-  font-size: clamp(30px, 4.6vw, 64px);
+  font-size: clamp(26px, 3.6vw, 52px);
   line-height: 1.12;
   letter-spacing: -0.025em;
   font-weight: 500;
@@ -381,34 +385,474 @@ a {
 
 .inline-photo {
   display: inline-block;
-  width: 1.15em;
-  height: 0.78em;
+  width: 1.25em;
+  height: 1.25em;
   margin-inline: 0.14em;
-  vertical-align: -0.04em;
-  border-radius: 4px;
+  vertical-align: -0.3em;
+  border-radius: 6px;
   object-fit: cover;
 }
 
 /* ---------- hero ---------- */
 
+/* The first screen belongs to the name. The hero stops a little short of the
+   fold so the pitch follows close behind, and the extra bottom padding lifts the
+   group to the optical middle, above the true centre, which would read as sunk. */
 .hero {
   position: relative;
-  padding: clamp(34px, 4.4vw, 64px) 0 clamp(50px, 7vw, 90px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(90svh - var(--nav-h));
+  padding: clamp(70px, 8vw, 120px) var(--gutter) calc(clamp(70px, 8vw, 120px) + 6vh);
   text-align: center;
 }
 
 .hero-clock {
+  position: absolute;
+  top: clamp(22px, 2.4vw, 36px);
+  left: 0;
+  right: 0;
   font-family: var(--font-mono);
   font-size: 14px;
   letter-spacing: 0.06em;
   min-height: 1.2em;
 }
 
+.hero-namebox {
+  position: relative;
+  display: block;
+  width: fit-content;
+  margin: clamp(26px, 3vw, 40px) auto clamp(24px, 2.6vw, 34px);
+  /* Where Carlos leaves his comment, when it lands, and where he waits while typing. */
+  --cx: 40%;
+  --cy: calc(100% + 30px);
+  --c-at: 3.85s;
+  --rx: calc(var(--cx) - 110px);
+  --ry: calc(var(--cy) + 30px);
+}
+
 .hero-name {
   position: relative;
   display: inline-block;
-  margin: clamp(26px, 3vw, 40px) auto clamp(24px, 2.6vw, 34px);
-  padding: 0 8px;
+  padding: clamp(12px, 1.8vw, 26px) clamp(14px, 2.2vw, 32px);
+}
+
+/* Trim the line box to the caps so the padding above and below the name is even. */
+.hero-name .display {
+  text-box: trim-both cap alphabetic;
+}
+
+/* ---------- intro: Carlos centres his name, tidies a note, comments, leaves ---------- */
+
+/* Everything rests in its final state; the animations only play from the
+   untidy state into it, so reduced motion simply shows the result. The cursor's
+   final state is gone, parked invisibly on screen so it never widens the page. */
+.intro-cursor {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: flex-start;
+  opacity: 0;
+  pointer-events: none;
+  /* Pressing shrinks toward the tip, so the tip stays on what it clicks. */
+  transform-origin: 0 0;
+}
+
+.intro-cursor span,
+.pen-cursor span {
+  margin: 16px 0 0 -2px;
+  padding: 3px 8px 4px;
+  border-radius: 2px 12px 12px 12px;
+  background: var(--blue);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* A design-tool comment: the pin points at the spot that was clicked. */
+.intro-comment {
+  position: absolute;
+  z-index: 3;
+  left: var(--cx);
+  top: var(--cy);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  text-align: left;
+}
+
+.intro-pin {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 3px;
+  border-radius: 0 50% 50% 50%;
+  background: var(--paper);
+  box-shadow: 0 4px 14px rgba(17, 18, 18, 0.18);
+  transform-origin: 0 0;
+}
+
+.intro-pin img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.intro-bubble {
+  width: min(290px, calc(100vw - 120px));
+  padding: 10px 14px 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px 14px 14px 14px;
+  background: var(--paper);
+  box-shadow: 0 10px 30px rgba(17, 18, 18, 0.12);
+  font-size: 15px;
+  line-height: 1.4;
+  transform-origin: 0 0;
+}
+
+.intro-bubble b {
+  font-weight: 600;
+}
+
+.intro-bubble small {
+  margin-left: 8px;
+  color: #8a8a8a;
+  font-size: 13px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro-cursor {
+    animation: intro-cursor 7s both;
+  }
+
+  /* Carlos grabs the name at 1.1s and drags it down from where it was stamped. */
+  .hero-group {
+    animation: intro-pull 0.7s cubic-bezier(0.6, 0, 0.2, 1) 1.15s backwards;
+  }
+
+  .intro-drag {
+    animation: intro-drag 7s both;
+  }
+
+  /* The selection lands when the cursor clicks. */
+  .hero-name {
+    animation: select-in 0.2s ease-out 1.1s backwards;
+  }
+
+  .hero-name::before,
+  .hero-name::after,
+  .hero-name > .handle-b::before,
+  .hero-name > .handle-b::after {
+    animation: handle-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1.4) 1.1s backwards;
+  }
+
+  .intro-pin {
+    animation: handle-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1.4) var(--c-at) backwards;
+  }
+
+  .intro-bubble {
+    animation: bubble-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--c-at) + 0.1s) backwards;
+  }
+
+  /* Typed one character at a time once the bubble is open. */
+  .intro-bubble span {
+    animation: type-in 0s calc(var(--c-at) + 0.3s + var(--i) * 32ms) backwards;
+  }
+}
+
+/* Below this the notes are hidden, so Carlos skips straight to the comment. */
+@media (max-width: 1200px) {
+  .hero-namebox {
+    --c-at: 2.6s;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 1200px) {
+  .intro-cursor {
+    animation: intro-cursor-short 5.7s both;
+  }
+}
+
+/* Timeline (7s): enter 0-1s, click the name 1.1s, hold while the name is
+   pulled 1.15-1.85s, to the note 2.45s, drag it 2.55-3.15s, click the comment
+   spot 3.85s, wait out the typing, leave left 6.3-7s. The note drag moves the cursor
+   by exactly the note's offset with the same easing, so the two travel as one. */
+@keyframes intro-cursor {
+  0% {
+    left: calc(100% + 50vw);
+    top: calc(100% + 30vh);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+  }
+  14.286% {
+    left: 62%;
+    top: 58%;
+    scale: 1;
+  }
+  15.714% {
+    scale: 0.82;
+  }
+  26.429% {
+    left: 62%;
+    top: 58%;
+    scale: 0.82;
+  }
+  27.857% {
+    left: 62%;
+    top: 58%;
+    scale: 1;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+  }
+  35% {
+    left: calc(100% + 10px);
+    top: -54px;
+    scale: 1;
+  }
+  36.429% {
+    left: calc(100% + 10px);
+    top: -54px;
+    scale: 0.82;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1);
+  }
+  45% {
+    left: calc(100% - 110px);
+    top: -14px;
+    scale: 0.82;
+  }
+  46.429% {
+    left: calc(100% - 110px);
+    top: -14px;
+    scale: 1;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+  }
+  53.571% {
+    left: var(--cx);
+    top: var(--cy);
+    scale: 1;
+  }
+  55% {
+    scale: 0.82;
+  }
+  56.429% {
+    left: var(--cx);
+    top: var(--cy);
+    scale: 1;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+  }
+  62.143% {
+    left: var(--rx);
+    top: var(--ry);
+  }
+  90% {
+    left: var(--rx);
+    top: var(--ry);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0);
+  }
+  98.5% {
+    left: -50vw;
+    top: calc(100% + 30vh);
+    opacity: 1;
+  }
+  99% {
+    left: -50vw;
+    top: calc(100% + 30vh);
+    opacity: 0;
+  }
+}
+
+/* Timeline (5.7s): the same, minus the note. */
+@keyframes intro-cursor-short {
+  0% {
+    left: calc(100% + 50vw);
+    top: calc(100% + 30vh);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+  }
+  17.544% {
+    left: 62%;
+    top: 58%;
+    scale: 1;
+  }
+  19.298% {
+    scale: 0.82;
+  }
+  32.456% {
+    left: 62%;
+    top: 58%;
+    scale: 0.82;
+  }
+  34.211% {
+    left: 62%;
+    top: 58%;
+    scale: 1;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+  }
+  43.86% {
+    left: var(--cx);
+    top: var(--cy);
+    scale: 1;
+  }
+  45.614% {
+    scale: 0.82;
+  }
+  47.368% {
+    left: var(--cx);
+    top: var(--cy);
+    scale: 1;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+  }
+  54.386% {
+    left: var(--rx);
+    top: var(--ry);
+  }
+  87.719% {
+    left: var(--rx);
+    top: var(--ry);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0);
+  }
+  98.5% {
+    left: -50vw;
+    top: calc(100% + 30vh);
+    opacity: 1;
+  }
+  99% {
+    left: -50vw;
+    top: calc(100% + 30vh);
+    opacity: 0;
+  }
+}
+
+@keyframes intro-pull {
+  from {
+    translate: 0 -12vh;
+  }
+}
+
+@keyframes intro-drag {
+  0%,
+  36.07% {
+    translate: 120px -40px;
+    scale: 1;
+  }
+  36.429% {
+    translate: 120px -40px;
+    scale: 1.04;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1);
+  }
+  45% {
+    translate: 0 0;
+    scale: 1.04;
+  }
+  46.429% {
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@keyframes select-in {
+  from {
+    outline-color: transparent;
+  }
+}
+
+@keyframes handle-in {
+  from {
+    opacity: 0;
+    scale: 0;
+  }
+}
+
+@keyframes bubble-in {
+  from {
+    opacity: 0;
+    scale: 0.9;
+  }
+}
+
+@keyframes type-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- pitch: the sentence as a text layer being edited ---------- */
+
+.pitch {
+  padding-block: clamp(20px, 3vw, 50px) clamp(70px, 10vw, 160px);
+  text-align: center;
+}
+
+/* Room for the longest build, with the text centred in it, so the line grows
+   around its middle as it is retyped and the button never jumps. */
+.pitch-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 17em;
+  min-height: calc(3 * 1.12em);
+  margin: 0 auto;
+  font-size: clamp(30px, 4.6vw, 76px);
+  text-wrap: balance;
+}
+
+.edit-text[data-selected] {
+  background: color-mix(in srgb, var(--blue) 28%, transparent);
+  box-decoration-break: clone;
+}
+
+/* Another person's text caret, flagged with their name; the bar is drawn just
+   past the last letter. */
+.edit-caret {
+  position: relative;
+}
+
+.edit-caret::before {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 0.1em;
+  width: 2px;
+  height: 1em;
+  background: var(--blue);
+  animation: caret 1s steps(2, jump-none) infinite;
+}
+
+.edit-caret[data-typing]::before {
+  animation: none;
+}
+
+/* The flag opens to the left: the caret sits at a line's end whenever the word
+   wraps, and a right-hand flag would run off the screen there. */
+.edit-caret span {
+  position: absolute;
+  bottom: calc(100% - 0.1em);
+  right: -3px;
+  padding: 2px 6px 3px;
+  border-radius: 3px 3px 0 3px;
+  background: var(--blue);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+  .hero-namebox {
+    --cx: 2%;
+    /* No room to the left of the comment, so wait under it. */
+    --rx: calc(var(--cx) + 60px);
+    --ry: calc(var(--cy) + 100px);
+  }
 }
 
 /* Tailwind's preflight makes every svg display:block, which drops decorative marks
@@ -418,27 +862,15 @@ a {
   display: inline-block;
 }
 
-.hero-available {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-mono);
-  font-size: clamp(12px, 1.2vw, 15px);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.hero-available::before {
-  content: "";
-  width: 11px;
-  height: 11px;
-  border-radius: 999px;
-  background: var(--blue);
-}
-
 .hero-note {
   position: absolute;
   z-index: 2;
+}
+
+/* Uncatchable: the pointer never lands on them, it only pushes. */
+[data-flee] {
+  pointer-events: none;
+  will-change: translate;
 }
 
 /* A cursor flag and its label travel together. */
@@ -476,16 +908,6 @@ a {
   color: var(--ink);
 }
 
-.float-avatar {
-  position: absolute;
-  width: clamp(44px, 4vw, 58px);
-  height: clamp(44px, 4vw, 58px);
-  border-radius: 999px 999px 999px 2px;
-  border: 2px solid var(--paper);
-  object-fit: cover;
-  box-shadow: 0 8px 20px rgba(17, 18, 18, 0.18);
-}
-
 /* ---------- about band ---------- */
 
 .band {
@@ -493,13 +915,123 @@ a {
   padding-block: clamp(70px, 10vw, 150px);
 }
 
+/* The rule over the band spans the viewport, not the shell. */
+.pen-curve {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.pen-curve svg {
+  display: block;
+  overflow: visible;
+}
+
+.pen-stroke {
+  fill: none;
+  stroke: var(--ink);
+  stroke-opacity: 0.55;
+  stroke-width: 1.5;
+}
+
+.pen-curve text {
+  fill: var(--ink);
+}
+
+.pen-arm {
+  stroke: var(--blue);
+}
+
+.pen-knob {
+  fill: var(--paper);
+  stroke: var(--blue);
+  stroke-width: 1.2;
+}
+
+.pen-anchor {
+  fill: var(--blue);
+  stroke: var(--paper);
+}
+
+.pen-cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: flex-start;
+}
+
 .whats-up {
   display: inline-block;
   position: relative;
+  /* Clear of the handle swinging on the rule above. */
+  margin-top: clamp(0px, 6vw, 120px);
   padding: 8px 22px;
   font-size: clamp(24px, 3.2vw, 44px);
   letter-spacing: -0.02em;
   outline: 1px solid var(--ink);
+}
+
+/* Hovering the face in the sentence pulls up the photo it was cropped from. */
+.photo-peek {
+  position: relative;
+}
+
+.photo-peek-card {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: calc(100% + 0.4em);
+  width: 190px;
+  padding: 10px 10px 0;
+  opacity: 0;
+  transform: translateX(-50%) rotate(-8deg) scale(0.4);
+  transform-origin: 50% 100%;
+  transition:
+    opacity 0.2s ease,
+    transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: none;
+}
+
+.photo-peek:hover .photo-peek-card {
+  opacity: 1;
+  transform: translateX(-50%) rotate(-4deg);
+}
+
+.photo-peek-card .hand {
+  display: block;
+  padding: 10px 0 12px;
+  font-size: 26px;
+  letter-spacing: normal;
+  text-align: center;
+}
+
+/* The marks in the sentence keep moving: the clover turns, the hourglass flips. */
+.mark-spin {
+  animation: spin 14s linear infinite;
+}
+
+.mark-flip {
+  animation: hourglass-flip 4.5s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hourglass-flip {
+  0%,
+  80% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(180deg);
+  }
 }
 
 .skills {
@@ -517,6 +1049,16 @@ a {
   font-size: clamp(18px, 2.2vw, 30px);
   font-weight: 500;
   letter-spacing: -0.01em;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* A nudged layer: it tips on hover, every second one the other way. */
+.skill:hover {
+  transform: translateY(-3px) rotate(-2deg);
+}
+
+.skill:nth-child(even):hover {
+  transform: translateY(-3px) rotate(2deg);
 }
 
 .skill b {
@@ -545,22 +1087,26 @@ a {
 /* ---------- project stack ---------- */
 
 .stack {
+  --tab-h: 74px;
+  /* The tabs park below the nav, not against it. */
+  --tab-gap: clamp(16px, 2.4vw, 32px);
   margin-top: clamp(40px, 6vw, 80px);
 }
 
 .proj {
   position: sticky;
-  top: var(--nav-h);
+  top: calc(var(--nav-h) + var(--tab-gap));
 }
 
 .proj-tab {
-  width: min(300px, 42vw);
-  height: 62px;
-  margin-left: calc(var(--i) * min(300px, 42vw));
+  /* The tabs tile across the card, so they have to scale with it, not sit at a fixed width. */
+  width: min(24%, 42vw);
+  height: var(--tab-h);
+  margin-left: calc(var(--i) * 24%);
   display: flex;
   align-items: center;
   gap: 10px;
-  padding-left: 38px;
+  padding-left: 4.2%;
   background: var(--c);
   color: var(--ci);
   font-family: var(--font-mono);
@@ -573,11 +1119,18 @@ a {
 .proj-body {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: clamp(20px, 3vw, 46px);
-  padding: clamp(26px, 3.4vw, 50px) clamp(20px, 2.6vw, 38px);
+  gap: clamp(16px, 1vw, 20px);
+  padding: clamp(12px, 1vw, 17px);
   background: var(--c);
   color: var(--ci);
-  min-height: min(78vh, 720px);
+  /* A stuck card fills everything below the nav, so the next one never peeks in. */
+  min-height: calc(100svh - var(--nav-h) - var(--tab-gap) - var(--tab-h));
+}
+
+.proj-copy {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(20px, 2.4vw, 42px) 0 clamp(8px, 1vw, 18px) clamp(4px, 0.4vw, 8px);
 }
 
 .proj-date {
@@ -657,68 +1210,92 @@ a {
 
 /* ---------- blog ---------- */
 
-.posts {
+.folders {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 28px;
-  margin-top: clamp(40px, 6vw, 72px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 56px;
+  margin-top: clamp(32px, 4vw, 56px);
 }
 
-.post {
-  display: block;
-  border: 1px solid var(--line);
-  background: var(--paper);
-  transition:
-    transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1),
-    box-shadow 0.24s ease;
+.folder {
+  display: flex;
+  flex-direction: column;
+  height: 70vh;
 }
 
-.post:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 34px rgba(17, 18, 18, 0.12);
+.folder-top {
+  display: flex;
+  width: min-content;
 }
 
-.post img {
-  display: block;
-  width: 100%;
-  height: 212px;
-  object-fit: cover;
-}
-
-.post-meta {
+.folder-date {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 16px;
-  border-top: 1px solid var(--line);
-}
-
-.post-meta i {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  flex: none;
+  gap: 16px;
+  width: 200px;
+  height: 72px;
+  padding-inline: 16px;
   background: var(--tint);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
 }
 
-.post-meta i img {
+.folder-date img {
   width: 18px;
   height: 18px;
+  flex: none;
   object-fit: contain;
 }
 
-.post-meta h3 {
-  font-size: 17px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+/* The rising edge of the tab, cut from the same sheet as the folder body. */
+.folder-slope {
+  width: 80px;
+  height: 72px;
+  flex: none;
+  background: var(--tint);
+  --cut: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 72'%3E%3Cpath d='M0 0 35.776 36 61.118 63 62.618 64.341C67.456 68.669 73.542 71.35 80 72L80 72 0 72Z' fill='%23000'/%3E%3C/svg%3E");
+  -webkit-mask: var(--cut) no-repeat center / 100% 100%;
+  mask: var(--cut) no-repeat center / 100% 100%;
 }
 
-.post-meta time {
+.folder-img {
+  flex: 1;
+  min-height: 0;
+  padding: 16px;
+  background: var(--tint);
+}
+
+.folder-img img {
   display: block;
-  margin-top: 3px;
-  font-size: 14px;
-  color: #8a8a8a;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.folder:hover .folder-img img {
+  transform: scale(1.04);
+}
+
+.folder-cap {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.folder-cap h3 {
+  font-size: clamp(26px, 3vw, 40px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.folder-cap p {
+  max-width: 300px;
+  margin: 4px auto 0;
+  font-size: 16px;
+  line-height: 1.4;
 }
 
 /* ---------- about page ---------- */
@@ -745,19 +1322,16 @@ a {
   font-size: 11px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  transition: background 0.18s ease;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
 }
 
 .about-rail a:hover {
   background: #f2f2f2;
 }
 
-.about-rail a i {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
+.about-rail a[aria-current] {
   background: var(--ink);
   color: var(--paper);
 }
@@ -765,53 +1339,230 @@ a {
 .about-layout {
   display: grid;
   grid-template-columns: 88px minmax(0, 1fr);
-  gap: clamp(24px, 6vw, 96px);
   align-items: start;
 }
 
+/* The column centres its blocks: 800px for bio and work, 1000px for the story. */
+.about-body {
+  display: grid;
+  justify-items: center;
+  gap: clamp(56px, 7vw, 100px);
+}
+
+.about-body > * {
+  width: 100%;
+  max-width: 800px;
+}
+
+.about-body > #story {
+  max-width: 1000px;
+}
+
+.about-body > section {
+  position: relative;
+  scroll-margin-top: 80px;
+}
+
 .about-body p {
-  max-width: 68ch;
   margin-top: 20px;
   font-size: clamp(15px, 1.25vw, 17px);
   line-height: 1.6;
 }
 
+.about-body .sticky {
+  font-size: 16px;
+}
+
+/* The lede's lines rise out of their own baseline, one after another. */
+.rise,
+.rise > span {
+  display: inline-block;
+}
+
+.rise {
+  overflow: clip;
+  overflow-clip-margin: 0.2em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise > span {
+    transform: translateY(130%);
+  }
+
+  [data-in] > .rise > span {
+    animation: rise-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(0.25s + var(--line, 0) * 0.12s);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    transform: translateY(130%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* Two notes and a photo pinned under the bio, the second note half under the first. */
+.bio-notes {
+  display: grid;
+  grid-template-columns: minmax(0, 400px) 1fr;
+  margin-top: 32px;
+}
+
+.bio-note-now {
+  grid-area: 1 / 1;
+  align-self: start;
+}
+
+.bio-polaroid {
+  grid-area: 1 / 2 / 3;
+  align-self: start;
+  justify-self: end;
+  margin: -8px 4% 0 0;
+  rotate: 4deg;
+}
+
+.bio-note-off {
+  z-index: 1;
+  grid-area: 2 / 1 / 3 / 3;
+  width: min(360px, 100%);
+  margin: 2px 0 0 110px;
+}
+
+/* A collaborator's pointer parked on a frame, idly drifting over it. */
+.collab {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+  pointer-events: none;
+}
+
+.collab .pointer-tag {
+  margin-top: 16px;
+  border-radius: 4px 999px 999px 999px;
+  rotate: 6deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .collab {
+    animation: collab-drift 9s ease-in-out infinite;
+  }
+
+  #story .collab {
+    animation-duration: 11s;
+    animation-delay: -4s;
+  }
+
+  #work .collab {
+    animation-duration: 10s;
+    animation-delay: -7s;
+  }
+}
+
+@keyframes collab-drift {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  30% {
+    translate: -44px 26px;
+    rotate: -5deg;
+  }
+  65% {
+    translate: 30px -30px;
+    rotate: 4deg;
+  }
+}
+
 .principles {
   display: grid;
-  gap: clamp(28px, 4vw, 54px);
-  margin-top: clamp(36px, 5vw, 64px);
+  gap: 32px;
+  margin-top: clamp(28px, 4vw, 48px);
+}
+
+/* A card on one side and its note on the other, swapping sides row by row, so
+   the arrow always has a card to land on. */
+.principle-row {
+  display: grid;
+  grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+  align-items: center;
+  column-gap: 16px;
+}
+
+.principle-row[data-side="right"] {
+  grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
+}
+
+.principle-row[data-side="right"] .principle {
+  grid-area: 1 / 2;
+}
+
+.principle-row[data-side="right"] .principle-note {
+  grid-area: 1 / 1;
+  justify-content: flex-end;
 }
 
 .principle {
-  max-width: 520px;
-  padding: clamp(22px, 2.4vw, 34px);
+  padding: clamp(22px, 2.4vw, 32px);
   background: var(--sticky);
 }
 
-.principle:nth-child(even) {
-  margin-left: auto;
-}
-
 .principle h3 {
-  font-size: clamp(22px, 2.4vw, 32px);
+  font-size: clamp(24px, 2.9vw, 40px);
   font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.12;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
 }
 
 .principle p {
   margin-top: 14px;
-  font-size: 15px;
-  line-height: 1.55;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.principle-note {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.principle-note svg {
+  flex: none;
+}
+
+.principle-note .hand {
+  rotate: -7deg;
+}
+
+.principle-row[data-side="right"] .principle-note .hand {
+  rotate: 5deg;
+}
+
+.timeline-title {
+  padding-bottom: 22px;
+  border-bottom: 1px solid #cfcfcf;
+  color: #7a7a7a;
+  font-size: clamp(20px, 1.8vw, 24px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
 }
 
 .job {
-  padding: clamp(26px, 3vw, 42px) 0;
+  padding: clamp(28px, 3.4vw, 48px) 0;
   border-top: 1px solid var(--line);
 }
 
-.job:first-child {
+.timeline-title + .job {
   border-top: 0;
+}
+
+.job:last-child {
+  padding-bottom: 0;
 }
 
 .job-head {
@@ -820,36 +1571,50 @@ a {
   gap: 16px;
 }
 
-.job-head img {
+.job-logo {
+  display: grid;
+  place-items: center;
   width: 38px;
   height: 38px;
-  object-fit: contain;
+  flex: none;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 13px;
 }
 
 .job-head h3 {
-  font-size: clamp(24px, 2.6vw, 34px);
+  font-size: clamp(26px, 3vw, 42px);
   font-weight: 500;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
 }
 
-.job p {
+/* Body and dates hang under the company name, clear of the logo. */
+.job > p {
   max-width: 66ch;
   margin-top: 12px;
+  margin-left: 54px;
   font-size: 15px;
   line-height: 1.6;
 }
 
-.job-period {
+.job .job-period {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   margin-top: 18px;
-  padding: 9px 14px;
+  padding: 6px 10px;
   border: 1.5px solid var(--ink);
+  border-radius: 3px;
   font-family: var(--font-mono);
-  font-size: 13px;
-  letter-spacing: 0.06em;
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
+}
+
+.job .job-period[data-current] {
+  border-color: var(--cyan);
+  background: #a9e7f9;
 }
 
 /* ---------- footer ---------- */
@@ -870,64 +1635,11 @@ a {
   line-height: 1.55;
 }
 
-.comment {
-  position: relative;
-  z-index: 2;
-  width: min(350px, 86vw);
-  margin-top: -40px;
-  border-radius: 14px;
-  background: var(--paper);
-  box-shadow: 0 18px 44px rgba(17, 18, 18, 0.16);
-  overflow: hidden;
-}
-
-.comment-head {
-  padding: 16px 18px 12px;
-  border-bottom: 1px solid var(--line);
-  color: #9a9a9a;
-  font-size: 15px;
-}
-
-.comment-body {
-  padding: 16px 18px 18px;
-  display: grid;
-  grid-template-columns: 40px 1fr;
-  gap: 14px;
-}
-
-.comment-body img {
-  width: 40px;
-  height: 40px;
-  border-radius: 999px;
-  object-fit: cover;
-}
-
-.comment-body b {
-  font-weight: 500;
-}
-
-.comment-body p {
-  margin-top: 4px;
-  font-size: 15px;
-  line-height: 1.45;
-}
-
-.comment-react {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 12px;
-  padding: 4px 10px;
-  border: 1.5px solid var(--cyan);
-  border-radius: 7px;
-  font-size: 13px;
-}
-
 .contact-banner {
   position: relative;
   display: grid;
   place-items: center;
-  min-height: min(62vh, 620px);
+  min-height: min(78vh, 820px);
   margin-bottom: clamp(40px, 6vw, 90px);
   border-radius: 26px;
   background: var(--amber);
@@ -945,9 +1657,9 @@ a {
   position: relative;
   display: flex;
   align-items: center;
-  gap: clamp(10px, 1.6vw, 22px);
-  padding: clamp(8px, 1vw, 14px);
-  border: 3px solid var(--ink);
+  gap: clamp(12px, 1.8vw, 26px);
+  padding: clamp(10px, 1.1vw, 16px);
+  border: 4px solid var(--ink);
   background: var(--cyan);
   transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -959,16 +1671,21 @@ a {
 .contact-btn i {
   display: grid;
   place-items: center;
-  width: clamp(38px, 4vw, 56px);
-  height: clamp(38px, 4vw, 56px);
+  width: clamp(48px, 5.2vw, 80px);
+  height: clamp(48px, 5.2vw, 80px);
   background: var(--pink);
   color: var(--yellow);
 }
 
+.contact-btn i svg {
+  width: 46%;
+  height: auto;
+}
+
 .contact-btn span {
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(22px, 3.4vw, 50px);
+  font-weight: 900;
+  font-size: clamp(30px, 4.8vw, 74px);
   letter-spacing: -0.01em;
   text-transform: uppercase;
   line-height: 1;
@@ -997,6 +1714,18 @@ a {
       animation-timeline: view();
       animation-range: entry 4% entry 46%;
     }
+
+    /* Skill chips slide in one by one from alternating sides. Entry owns
+       translate and rotate, so the hover transform still composes on top. */
+    .skill {
+      animation: chip-in-left linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 20%;
+    }
+
+    .skill:nth-child(even) {
+      animation-name: chip-in-right;
+    }
   }
 }
 
@@ -1007,9 +1736,40 @@ a {
   }
 }
 
+@keyframes chip-in-left {
+  from {
+    opacity: 0;
+    translate: -120px 0;
+    rotate: -8deg;
+  }
+}
+
+@keyframes chip-in-right {
+  from {
+    opacity: 0;
+    translate: 120px 0;
+    rotate: 8deg;
+  }
+}
+
 /* ---------- responsive ---------- */
 
+/* Below this the name is too narrow to carry a note on each corner. */
+@media (max-width: 1200px) {
+  .hero-namebox .sticky {
+    display: none;
+  }
+
+  .folder {
+    height: 50vh;
+  }
+}
+
 @media (max-width: 900px) {
+  .hero-note {
+    display: none;
+  }
+
   .proj-body {
     grid-template-columns: 1fr;
     min-height: 0;
@@ -1024,6 +1784,11 @@ a {
     grid-template-columns: 1fr;
   }
 
+  .folders {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
   .about-layout {
     grid-template-columns: 1fr;
   }
@@ -1034,8 +1799,28 @@ a {
     justify-content: start;
   }
 
-  .principle:nth-child(even) {
-    margin-left: 0;
+  /* No room beside the card: the note drops under it and the arrow goes. */
+  .principle-row,
+  .principle-row[data-side="right"] {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 14px;
+  }
+
+  .principle-row[data-side="right"] .principle,
+  .principle-row[data-side="right"] .principle-note {
+    grid-area: auto;
+  }
+
+  .principle-note {
+    padding-inline: 12px;
+  }
+
+  .principle-note svg {
+    display: none;
+  }
+
+  .collab {
+    display: none;
   }
 
   .comment {
@@ -1044,11 +1829,6 @@ a {
 }
 
 @media (max-width: 700px) {
-  .hero-note,
-  .float-avatar {
-    display: none;
-  }
-
   .nav-logo {
     width: 48px;
   }
@@ -1066,6 +1846,26 @@ a {
     margin-left: calc(var(--i) * 34px);
     width: 62%;
   }
+
+  .bio-notes {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 28px;
+  }
+
+  .bio-note-now,
+  .bio-polaroid,
+  .bio-note-off {
+    grid-area: auto;
+    margin: 0;
+  }
+
+  .bio-polaroid {
+    justify-self: center;
+  }
+
+  .job > p {
+    margin-left: 0;
+  }
 }
 
 /* ==========================================================================
@@ -1077,6 +1877,17 @@ a {
 /* Set by an inline script before first paint, cleared when the preloader ends. */
 html[data-boot="1"] body > *:not(.boot) {
   opacity: 0;
+}
+
+/* Display type already in view and the hero intro wait for the boot to end, so
+   they play while the visitor watches instead of behind the preloader. */
+html[data-boot] .split[data-in] .split-char,
+html[data-boot] [data-in] > .rise > span,
+html[data-boot] .hero-group,
+html[data-boot] .hero-namebox *,
+html[data-boot] .hero-namebox *::before,
+html[data-boot] .hero-namebox *::after {
+  animation: none;
 }
 
 .boot {
@@ -1184,6 +1995,32 @@ body.cursor-hidden [role="button"] {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Selection marquee: a white square blended with difference, so the page under
+   it comes back inverted. Handles go dark to read light once inverted. */
+.cursor-lens {
+  --lens: clamp(190px, 21vw, 330px);
+  --paper: #111212;
+  --sel: #111212;
+  position: absolute;
+  top: calc(var(--lens) / -2);
+  left: calc(var(--lens) / -2);
+  width: var(--lens);
+  aspect-ratio: 1;
+  background: #fff;
+  outline: none;
+  transform: scale(0);
+  transition: transform 0.42s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.cursor[data-lens] .cursor-lens {
+  transform: scale(1);
+}
+
+/* The label bubble owns the pointer, the marquee stands down. */
+.cursor[data-label] .cursor-lens {
+  transform: scale(0);
 }
 
 /* The labelled bubble reads as a translucent overlay, not an inversion. */
@@ -1337,8 +2174,11 @@ body.cursor-hidden [role="button"] {
 
   .drift,
   .drift-b,
+  .mark-spin,
+  .mark-flip,
   .skill i img,
-  .boot-box i {
+  .boot-box i,
+  .edit-caret::before {
     animation: none;
   }
 
