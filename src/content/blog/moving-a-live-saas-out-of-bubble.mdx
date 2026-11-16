@@ -1,6 +1,6 @@
 export const metadata = {
   title: "Moving a Live SaaS Out of Bubble",
-  summary: "How I moved every client, study and report out of a Bubble app that was still taking orders.",
+  summary: "How I moved every client and study out of a Bubble app that was still taking orders.",
   date: "2026-11-16",
   project: "R.E. Cost Seg",
   cover: {
@@ -11,19 +11,19 @@ export const metadata = {
   icon: "/nudge/icon-flower-green.png",
 };
 
-Every client and every record that lived in R.E. Cost Seg's old Bubble app now lives in the new one: the advisor firms, their clients, the studies, the reports clients paid for and the Form 3115 filings. The team rebuilt the product in Next.js through the spring. I decided how the data would move, and led the move. From the first commit of the migration code on August 10 to the production run on August 29 took 19 days.
+Every client and every record that lived in R.E. Cost Seg's old Bubble app now lives in the new one: the advisor firms, their clients, the studies and the Form 3115 filings. The team rebuilt the product in Next.js through the spring. I decided how the data would move, and led the move. From the first commit of the migration code on August 10 to the production run on August 29 took 19 days.
 
 The hard part was not copying rows. It was copying them out of an app that was still running, into an app that reacts to everything.
 
 ## What made it dangerous
 
-The Bubble app was live the whole time. Clients were mid-study: about 1,500 properties sat somewhere between paying and the engineering work. About 570 sales proposals were open on a salesperson's screen. Even reading the data competed with real users, because the export shared Bubble's request limit with the running product.
+The Bubble app was live the whole time. Clients were mid-study: more than 1,500 properties sat somewhere between paying and the engineering work. About 570 sales proposals were open on a salesperson's screen. Even reading the data competed with real users, because the export shared Bubble's request limit with the running product.
 
 The data did not line up either. Bubble keeps its own ids, and the CRM ids stored next to them were dead: 11 digits, while the live ones have 12. Most contacts already in the new app had no email on file, so matching people by email would have duplicated almost everyone. A Bubble "client" and a Bubble "user" turned out to be different things, and some paying customers were plain users linked to nothing.
 
 And the new app is event driven. Creating a contact starts [workflows that write to HubSpot](/blog/make-core). A naive backfill would have pushed thousands of writes into the live CRM for people who were already there.
 
-In total that was about 307,000 records across 38 Bubble types, around 13,000 studies and Form 3115 filings, and about 30,000 report files.
+In total that was about 307,000 records across 38 Bubble types, around 13,000 studies and Form 3115 filings, and about 30,000 report files to move.
 
 ## Rule one: preview is the real run, with the writes off
 
@@ -46,6 +46,7 @@ When two records claim the same thing, like a property owned by two live contact
 The migration writes straight to the database and never goes through the app's own services, because those are the ones that announce things. A test scans every file of the migration and fails if any of them can reach the event emitter or the mail sender.
 
 ```ts
+// condensed from the migration's no-events test
 const offenders = migrationSources()
   .filter((file) => /\bemitEvent\b|events\/emitter/.test(file.source))
   .map((file) => file.name);
@@ -65,7 +66,7 @@ Running the same thing twice changes nothing. On the pilot, three applies in a r
 
 I started with one advisor firm: 333 contacts and 450 properties, run through the exact machinery production would use. One firm can't show you everything, though. It never reaches the customers who bought directly, without an advisor. So the next rounds used random samples with a fixed seed, which anyone could rerun and get the same records.
 
-Then came full rehearsals on a copy of production, and with them the speed problem. The first full estimate was well over a day. Batching the lookups cut database round trips per row from 3.84 to 1.55. The contacts step spent 76 of its 90 minutes asking the CRM about one person at a time; it now asks about 100 at once. By August 29 the whole migration ran in one night.
+Before any full run, the samples already showed a speed problem: at their pace, loading everything would take well over a day. Batching the lookups cut database round trips per row from 3.84 to 1.55. Then came full rehearsals on a copy of production, where the contacts step spent 76 of its 90 minutes asking the CRM about one person at a time; it now asks about 100 at once. By August 29 the whole migration ran in one night.
 
 <Aside>"A run that fails loudly costs an hour. A run that succeeds wrongly costs whatever you build on top of it." That line opens the rules for every run.</Aside>
 
@@ -73,10 +74,10 @@ Then came full rehearsals on a copy of production, and with them the speed probl
 
 The worst failure was a green one. A rehearsal pointed at the CRM's test account finished with no errors, matched nobody, and quietly skipped every direct customer. Now a preflight refuses to start on seven named conditions, from the wrong database to the CRM sandbox, and each one is a run that already failed.
 
-Twenty four estimates out of 41,906 hit a database guard and took the whole study chain down with them. Now a refusal from the database is a named skip, not a failed phase. One night the progress line said "phase 6 of 23" for hours with nothing running, so I wrote a watchdog that only trusts signals real work can move.
+Twenty-four estimates out of 41,906 hit a database guard and took the whole study chain down with them. Now a refusal from the database is a named skip, not a failed phase. One night the progress line said "phase 6 of 23" for hours with nothing running, so I wrote a watchdog that only trusts signals real work can move.
 
 The production run left 411 empty proposals, cleaned up with the tool's own prune command. In September, Ops noticed that a second study at the same address had never come over, which led to 604 properties being brought across. That is what "every record" ended up meaning: run, check, find what's missing, run again.
 
-None of this was a solo job. Rodrigo built the credits step and fixed the Form 3115 follow ups, and Alexandre handled the estimates stranded at the cutover. The rewrite itself was the whole team's work.
+None of this was a solo job. Rodrigo built the credits step and fixed the Form 3115 follow-ups, and Alexandre handled the estimates stranded at the cutover. The rewrite itself was the whole team's work.
 
 The migration is the part of this project I'm proudest of, and almost none of it is clever. It counts, it refuses, and it tells you exactly what it is about to do before it does it.

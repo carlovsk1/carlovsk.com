@@ -55,7 +55,7 @@ Cards were the only option at launch. In June I added bank debit, which changes 
 
 By August the two ways of buying disagreed about that window. The self-checkout delivered the study as soon as the debit was authorized. Purchases that came through a proposal held the study back until the money settled. I wrote one rule, "Committed money delivers the work," and made both pipelines read it, "so the two cannot drift again." The next day I found the Form 3115 sold on the same invoice still waited for settlement. "A client in 'payment processing' therefore held half of what they bought." It now arrives with the study.
 
-Rodrigo designed the last piece: releasing access to the client's work the moment the debit is authorized on the paths that still waited, with a rule of his own, "the gate that protects revenue is delivery, not access." Stripe announces that moment once, so I added an hourly check that catches an announcement we failed to process.
+Rodrigo designed the last piece: releasing access to the client's work the moment the debit is authorized on the paths that still waited, with a rule of his own, "the gate that protects revenue is delivery, not access." Stripe announces that moment once, so I taught the hourly reconciliation to catch an announcement we failed to process.
 
 Then the other half: what happens when the debit bounces. The first version treated a bounce as the end of the study. Now "a bounced debit is a pending payment, not an ended study." Only that charge's money is unwound, the study stays alive, checkout reopens, and the payer is told what happened and how to retry. Alexandre made sure a bank transfer that hasn't landed releases nothing, and Pedro closed the race where the success page and the confirmation both tried to settle the same card payment.
 
@@ -65,7 +65,7 @@ Clients who paid by bank debit had to verify their bank account on every purchas
 
 Swapping where every client pays is not something to do on a hunch, so it ran as an experiment: half the clients on Stripe's page, half on ours. The split was by client record, not by browser, because one client reaches the same purchase from an estimate link, the portal and a proposal email, sometimes on different devices. "A visitor id would split that person in two."
 
-A purchase was counted from the server, when Stripe confirmed the money, never from a browser that might close early. The event carried the payment method and the path, and never an amount. While it ran I fixed three counting mistakes, including bank debits counted twice, and added Apple Pay and Google Pay buttons to our page so both sides offered the same options. The analytics underneath were already set up, since September, to strip estimate ids, payment session ids, names and emails from every URL it records.
+A purchase was counted from the server, when Stripe confirmed the money, never from a browser that might close early. The event carried the payment method and the path, and never an amount. Before it launched I fixed three counting mistakes, including bank debits counted twice, and added Apple Pay and Google Pay buttons to our page so both sides offered the same options. The analytics underneath were already set up, since September, to strip estimate ids, payment session ids, names and emails from every URL they record.
 
 The experiment launched on October 23 and ended on November 10. "The embedded arm won." The losing side, about 4,000 lines of it, was deleted the same day.
 

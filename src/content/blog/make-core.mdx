@@ -1,6 +1,6 @@
 export const metadata = {
   title: "Make Core: Automations That Can't Fail Silently",
-  summary: "Why I pulled our automations out of Make and into an engine that lives inside the app.",
+  summary: "Why I built an engine inside the app to take our automations off Make.",
   date: "2026-11-16",
   project: "R.E. Cost Seg",
   cover: {
@@ -11,7 +11,7 @@ export const metadata = {
   icon: "/nudge/icon-clover-yellow.png",
 };
 
-Make Core is the workflow engine inside R.E. Cost Seg. When an estimate is created, a study changes status or a Form 3115 is paid, Make Core decides what happens next: which HubSpot deal to update, which Slack channel to warn, which file goes into Google Drive. It was my idea, and I built the first version. Today it has 27 building blocks, listens to 139 events from the app, and its screen is the first one my team opens when something breaks.
+Make Core is the workflow engine inside R.E. Cost Seg. When an estimate is created, a study changes status or a Form 3115 is paid, Make Core decides what happens next: which HubSpot deal to update, which Slack channel to warn, which file goes into Google Drive. It was my idea, and I built the first version. Today it has 27 building blocks, can react to 139 events from the app, and its screen is the first one my team opens when something breaks.
 
 This is why we built it instead of keeping Make, and the bug that taught us to make events impossible to forget.
 
@@ -19,19 +19,17 @@ This is why we built it instead of keeping Make, and the bug that taught us to m
 
 In early June the plan was the opposite. Our HubSpot spec from June 8 said it in bold: "Make is the orchestrator." The app only announced what happened, as outbound webhooks, and Make scenarios and HubSpot workflows decided what to do about it.
 
-That works until something fails. Our busiest Make scenario handled about 30,000 operations a month with every write set to ignore its errors. Another one died looking up a deal that did not exist yet, because the event left the app before the deal was created, so the client's folder was simply never made. Nobody inside the app could see any of it. The logic that moved clients through our pipeline lived in a tool none of us opened on a normal day.
-
-Ten days later I wrote the spec that reversed it. Its goal fits in one line: "automation runs inside our app and never fails silently."
+Ten days later the Make Core spec reversed it: "This feature brings that logic inside the app." Its goal fits in one line: "automation runs inside our app and never fails silently."
 
 ## Why not another tool
 
 We could have moved to a workflow service instead of building one. The design notes say why we didn't: "The goal is to internalize and drop external dependencies; volume is low (lifecycle events); the Make-style UI must be ours anyway."
 
-So the engine is small on purpose. A run is a row in Postgres. It is saved before it starts, processed right after the request that caused it, and a job that runs every minute picks up anything that got dropped. No queue, no new service to run and watch. When the code step needed a sandbox, I picked QuickJS compiled to WebAssembly, because Node's own `vm` module is not actually isolated.
+So the engine is small on purpose. A run is a row in Postgres. It is saved before it starts, processed right after the request that caused it, and a job that runs every minute picks up anything that got dropped. No message queue, no new service to run and watch. When the code step needed a sandbox, I picked QuickJS compiled to WebAssembly, because Node's own `vm` module is not actually isolated.
 
 The model came from my years in Bubble. In Bubble you write server-side actions once and wire them together visually. Make Core works the same way: modules are code, workflows are data. A HubSpot update or a Slack message is a module, written and tested in TypeScript. A workflow is a graph of modules saved as JSON, which a person edits on a canvas and an AI agent can draft from a plain description.
 
-<Aside>The spec left the visual editor for a second phase. It shipped in the first version anyway, because a workflow you can't see is a workflow nobody else will touch.</Aside>
+<Aside>The spec left the visual editor for a second phase. It shipped in the first version anyway.</Aside>
 
 ## How a run works
 
@@ -40,17 +38,17 @@ The model came from my years in Bubble. In Bubble you write server-side actions 
 3. The run walks the graph step by step. Each finished step is checkpointed, so a retry resumes where it stopped instead of repeating work.
 4. If a step fails, it retries with backoff. After five attempts the run fails, lands in a dead letter queue, and announces its own failure as an event, so another workflow can react to it.
 
-The case I spent the most time on is the failure nobody can classify. If a call to HubSpot times out, the record may or may not exist. Retry blindly and you create duplicates. Before a fix I made in July, a timed out step that creates something could run up to 15 times. Now those failures are marked ambiguous and never replayed on their own. They wait in the queue until someone checks the other system.
+The case I spent the most time on is the failure nobody can classify. If a call to HubSpot times out, the record may or may not exist. Retry blindly and you create duplicates. Before a fix I made in July, a timed-out step that creates something could run up to 15 times. Now those failures are marked ambiguous and never replayed on their own. They wait in the queue until someone checks the other system.
 
 ## A screen instead of a terminal
 
 The top of the screen answers one question: is anything wrong? How many workflows are on, how many runs in the window, how many failed, and how long the slowest ones took. Each workflow carries a health pill for the last 14 days. Open a run and you see every step's input and output, with secrets masked, the way Make used to show it.
 
-Most of what came after the first version was born the same way: a fix that needed a terminal. Turning off a misbehaving production workflow used to need "a terminal and a service-role key", so I added a switch. Clearing 396 dead letters on September 1 was "a terminal session rather than a screen", so the queue got its own tab. A badge now flags a workflow whose development and production copies drifted apart, and every change keeps a full revision.
+Two of the later pieces were born the same way, from a fix that needed a terminal. Turning off a misbehaving production workflow used to need "a terminal and a service-role key", so I added a switch. Clearing 396 dead letters on September 1 was "a terminal session rather than a screen", so the queue got its own tab. A badge now flags a workflow whose development and production copies drifted apart, and every change keeps a full revision.
 
 ## The event that never fired
 
-A workflow can only react to events the app actually sends. In August we found one that had never been sent. `document.deliverable_uploaded` was declared and catalogued, and it had been dead since the day it was written in June. The service took its emitter as optional, the one route that published a deliverable never passed one, and the optional call stayed silent.
+A workflow can only react to events the app actually sends. In August we found one that had never been sent. `document.deliverable_uploaded` was declared but missing from the workflow catalog, and it had been dead since the day it was written in June. The service took its emitter as optional, the one route that published a deliverable never passed one, and the optional call stayed silent.
 
 ```ts
 // June: the emitter is optional, so a route that forgets it sends nothing
@@ -66,6 +64,8 @@ One honest footnote. The first version of that compiler check could never fail: 
 
 ## What moved
 
-The Make scenario that created a HubSpot card for every Form 3115 sale was switched off on August 31, and a Make Core workflow does that job now. Pedro rebuilt the busiest scenario, the one that ignored its own errors, as a versioned workflow. Rodrigo put the workflow graphs under git, so every change gets a review. A few flows still run in Make, and that is fine: each one that moves gets a history, a health pill and a failure someone will actually see.
+The Make scenario that created a HubSpot card for every Form 3115 sale was switched off on August 31, and a Make Core workflow does that job now. Moving flows over also showed what we had been living with. The busiest Make scenario, about 30,000 operations a month, ran with every write set to ignore its errors; Pedro rebuilt it as a versioned workflow. Rodrigo put the workflow graphs under git, so every change gets a review.
+
+A few flows still run in Make, and they keep making the case. In October one died looking up a deal that did not exist yet, because the event left the app before the deal was created, so the client's folder was never made. Each flow that moves gets a history, a health pill and a failure someone will actually see.
 
 The engine was never the hard part. The hard part was deciding that this logic belonged inside the app, where the people who own it can watch it break.
