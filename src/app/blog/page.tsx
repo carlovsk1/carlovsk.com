@@ -4,7 +4,7 @@ import Link from "next/link";
 import TypeCover from "@/components/blog/TypeCover";
 import Footer from "@/components/nudge/Footer";
 import SplitText from "@/components/nudge/SplitText";
-import { Nav, Ruler } from "@/components/nudge/chrome";
+import { Nav } from "@/components/nudge/chrome";
 import { formatPostDate, getPosts } from "@/lib/posts";
 
 export const metadata: Metadata = {
@@ -18,10 +18,8 @@ export default async function Blog() {
     <>
       <Nav active="/blog" />
 
-      <main className="shell" style={{ paddingTop: 48 }}>
-        <Ruler />
-
-        <div style={{ marginTop: "clamp(48px, 7vw, 100px)" }}>
+      <main className="shell" style={{ paddingTop: "clamp(16px, 4vw, 48px)" }}>
+        <div style={{ marginTop: "clamp(24px, 7vw, 100px)" }}>
           <SplitText as="h1" className="display display--page" text="Blog" />
         </div>
         <p className="hand" style={{ marginTop: 14 }}>

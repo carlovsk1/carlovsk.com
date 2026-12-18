@@ -4,7 +4,7 @@ import AboutRail from "@/components/nudge/AboutRail";
 import Footer from "@/components/nudge/Footer";
 import RiseLines from "@/components/nudge/RiseLines";
 import SplitText from "@/components/nudge/SplitText";
-import { Cursor, Frame, HandArrow, Nav, Polaroid, Ruler, Sticky } from "@/components/nudge/chrome";
+import { Cursor, Frame, HandArrow, Nav, Polaroid, Sticky } from "@/components/nudge/chrome";
 import { PRINCIPLES, TIMELINE } from "@/lib/nudge";
 
 export const metadata: Metadata = {
@@ -28,10 +28,8 @@ export default function About() {
     <>
       <Nav active="/about" />
 
-      <main className="shell" style={{ paddingTop: 48 }}>
-        <Ruler />
-
-        <div className="about-layout" style={{ marginTop: "clamp(48px, 7vw, 100px)" }}>
+      <main className="shell" style={{ paddingTop: "clamp(16px, 4vw, 48px)" }}>
+        <div className="about-layout" style={{ marginTop: "clamp(24px, 7vw, 100px)" }}>
           <AboutRail />
 
           <div className="about-body">
@@ -40,7 +38,7 @@ export default function About() {
             </div>
 
             <section id="bio">
-              <Frame color="#ecb22e" label="Main bio" style={{ padding: "clamp(28px, 4vw, 60px)" }}>
+              <Frame color="#ecb22e" label="Main bio" style={{ padding: "clamp(20px, 4vw, 60px)" }}>
                 <RiseLines className="lede" style={{ fontSize: "clamp(26px, 3.2vw, 42px)" }}>
                   I&apos;m Carlos{" "}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -97,7 +95,7 @@ export default function About() {
               <Frame
                 color="#e01e5a"
                 label="My story"
-                style={{ padding: "clamp(28px, 4vw, 56px)" }}
+                style={{ padding: "clamp(20px, 4vw, 56px)" }}
               >
                 <p className="hand" style={{ fontSize: "clamp(22px, 2.6vw, 34px)" }}>
                   how I work
@@ -136,20 +134,14 @@ export default function About() {
             </section>
 
             <section id="work">
-              <Frame color="#36c5f0" label="My work" style={{ padding: "clamp(28px, 4vw, 56px)" }}>
+              <Frame color="#36c5f0" label="My work" style={{ padding: "clamp(20px, 4vw, 56px)" }}>
                 <h2 className="timeline-title">Timeline</h2>
                 {TIMELINE.map((job) => {
                   const current = job.period.endsWith("Current");
                   return (
                     <article key={job.company} className="job reveal">
                       <div className="job-head">
-                        <span
-                          aria-hidden
-                          className="job-logo"
-                          style={{ background: job.logoColor }}
-                        >
-                          {job.initials}
-                        </span>
+                        <img className="job-logo" src={job.logo} alt="" width={38} height={38} />
                         <h3>{job.company}</h3>
                       </div>
                       <p>{job.body}</p>

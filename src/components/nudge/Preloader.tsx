@@ -21,6 +21,9 @@ export default function Preloader() {
   useEffect(() => {
     const finish = () => {
       played = true;
+      try {
+        sessionStorage.setItem("intro-seen", "1");
+      } catch {}
       delete document.documentElement.dataset.boot;
       setDone(true);
     };

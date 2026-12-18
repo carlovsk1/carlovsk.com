@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import TypeCover from "@/components/blog/TypeCover";
 import Footer from "@/components/nudge/Footer";
 import SplitText from "@/components/nudge/SplitText";
-import { Arrow, Frame, Nav, Ruler } from "@/components/nudge/chrome";
+import { Arrow, Frame, Nav } from "@/components/nudge/chrome";
 import { adjacentPosts, formatPostDate, getPost, getPosts } from "@/lib/posts";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -38,9 +38,7 @@ export default async function PostPage({ params }: Props) {
     <>
       <Nav active="/blog" />
 
-      <main className="shell" style={{ paddingTop: 48 }}>
-        <Ruler />
-
+      <main className="shell" style={{ paddingTop: "clamp(16px, 4vw, 48px)" }}>
         <article className="post">
           <header className="post-head">
             <p className="mono-label">

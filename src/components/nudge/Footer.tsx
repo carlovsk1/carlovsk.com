@@ -1,22 +1,7 @@
+import Mascot from "./Mascot";
 import SplitText from "./SplitText";
 import { Chevrons } from "./chrome";
 import { EMAIL, SOCIALS } from "@/lib/nudge";
-
-/* The mascot: a quatrefoil drawn as four 270-degree arcs, with two eyes. */
-function Blob() {
-  return (
-    <svg viewBox="0 0 220 220" width="100%" height="100%" aria-hidden>
-      <path
-        d="M60 60A40 40 0 1 1 140 60A40 40 0 1 1 140 140A40 40 0 1 1 60 140A40 40 0 1 1 60 60Z"
-        fill="#2eb67d"
-        stroke="#111212"
-        strokeWidth="4.5"
-      />
-      <rect x="84" y="64" width="14" height="40" rx="7" fill="#111212" />
-      <rect x="112" y="64" width="14" height="40" rx="7" fill="#111212" />
-    </svg>
-  );
-}
 
 function Bolts() {
   return (
@@ -34,9 +19,7 @@ export default function Footer() {
   return (
     <>
       <section className="shell talk reveal">
-        <div style={{ width: "min(440px, 70vw)", justifySelf: "center" }}>
-          <Blob />
-        </div>
+        <Mascot />
         <div>
           <SplitText as="h2" className="display display--md" text="Let's Talk" />
           <p>

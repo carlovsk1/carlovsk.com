@@ -1,15 +1,17 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Mono, Inter, Just_Me_Again_Down_Here } from "next/font/google";
 import localFont from "next/font/local";
-import Script from "next/script";
 import Cursor from "@/components/nudge/Cursor";
 import Preloader from "@/components/nudge/Preloader";
+import SmoothScroll from "@/components/nudge/SmoothScroll";
 import "./globals.css";
 
-/* Runs before first paint so the page is hidden for the boot sequence instead of
-   flashing and then hiding. Without JS, or with reduced motion, nothing happens
-   and the site renders straight away. */
-const BOOT = `try{if(matchMedia('(prefers-reduced-motion: no-preference)').matches)document.documentElement.dataset.boot='1'}catch(e){}`;
+/* A plain blocking script in <head> (next/script would defer it past first
+   paint), so the page is hidden for the boot sequence instead of flashing and
+   then hiding. Without JS, or with reduced motion, nothing happens and the site
+   renders straight away. A reload in the same session skips the boot and lands
+   on the finished hero. */
+const BOOT = `try{if(sessionStorage.getItem('intro-seen'))document.documentElement.dataset.seen='1';else if(matchMedia('(prefers-reduced-motion: no-preference)').matches)document.documentElement.dataset.boot='1'}catch(e){}`;
 
 // Closest free stand-in for the template's commercial Flux Variable: rounded,
 // modular, techno caps. Technor by ITF, free under the Fontshare license.
@@ -59,11 +61,14 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${display.variable} ${inter.variable} ${dmMono.variable} ${hand.variable} antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: BOOT }} />
+      </head>
       <body>
-        <Script id="boot" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: BOOT }} />
         {children}
         <Preloader />
         <Cursor />
+        <SmoothScroll />
       </body>
     </html>
   );

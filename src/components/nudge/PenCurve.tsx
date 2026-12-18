@@ -36,7 +36,8 @@ export default function PenCurve({ label }: { label: string }) {
     const draw = (time: number) => {
       const a = (time / PERIOD_MS) * Math.PI * 2;
       const y = (v: number) => top + v * h;
-      const mx = 0.6 * w;
+      // On a phone the anchor moves left, so the swinging handle's name flag stays on screen.
+      const mx = (w < 700 ? 0.5 : 0.6) * w;
       const my = y(0.06);
       // The handle swings and stretches on out-of-step waves, like a hand
       // dragging it, and the mirrored handle rocks the stroke into an S.

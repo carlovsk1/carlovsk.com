@@ -1,13 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <!-- Four wall tiles pointing inward: the diamond the pattern draws when the rotations line up. -->
-  <rect width="32" height="32" fill="#0B2B25"/>
-  <g clip-path="url(#mark)">
-    <rect width="16" height="32" fill="#F4EDE0"/>
-    <rect x="16" width="16" height="32" fill="#F5B841"/>
+  <!-- carlovsk stacked two letters per row, like a stamp. Letters are Technor Black outlines,
+       so the mark renders the same wherever the font is not loaded (browser tabs, the nav image). -->
+  <rect width="32" height="32" rx="6" fill="#111212"/>
+  <g fill="#fff">
+    <path d="M9.22 8.77V11.81Q9.92 12.02 10.73 12.02Q12.02 12.02 13.16 11.62V13.96Q11.86 14.39 10.34 14.39Q8.43 14.39 6.53 13.41V7.17Q8.43 6.2 10.34 6.2Q11.82 6.2 13.16 6.64V8.97Q11.98 8.56 10.73 8.56Q9.92 8.56 9.22 8.77Z"/>
+    <path d="M26.39 6.39 24.06 14.2H20.35L18.02 6.39H20.81L22.24 12.04L23.66 6.39Z"/>
+    <path d="M13.17 25.81Q11.34 26.79 9.36 26.79Q7.77 26.79 6.42 26.31V24.03Q7.69 24.48 9.16 24.48Q10.12 24.48 10.67 24.26V23.91L6.42 23.16V19.58Q8.24 18.6 10.23 18.6Q11.82 18.6 13.17 19.08V21.36Q11.84 20.91 10.57 20.91Q9.62 20.91 8.92 21.12V21.48L13.17 22.23Z"/>
+    <path d="M23.38 26.6 21.87 23.84 21.07 24.83V26.6H18.44V18.79H21.07V21.65L23.34 18.79H26.29L23.79 21.93L26.46 26.6Z"/>
   </g>
-  <defs>
-    <clipPath id="mark">
-      <path d="M18.12 4.12L27.88 13.88Q30 16 27.88 18.12L18.12 27.88Q16 30 13.88 27.88L4.12 18.12Q2 16 4.12 13.88L13.88 4.12Q16 2 18.12 4.12Z"/>
-    </clipPath>
-  </defs>
 </svg>

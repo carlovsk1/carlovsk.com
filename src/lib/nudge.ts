@@ -99,29 +99,25 @@ export const PRINCIPLES = [
 export const TIMELINE = [
   {
     company: "R.E. Cost Seg",
-    initials: "RE",
-    logoColor: "#36C5F0",
+    logo: "/images/companies/recs.jpg",
     period: "Feb 2026 - Current",
     body: "I engineer a cost segregation SaaS for real estate investors in Next.js, React, TypeScript and Supabase, rebuilt from the Bubble app it used to be. The piece I care most about is Make Core, the internal engine that replaced Make, Zapier and HubSpot, and the first screen my team opens when something breaks.",
   },
   {
     company: "arOS",
-    initials: "aO",
-    logoColor: "#ECB22E",
+    logo: "/images/companies/aros.svg",
     period: "2025 - 2026",
     body: "Built the multi-agent core of a marketing OS that reached 30,000 users, orchestrating AI workflows across Bubble, Supabase and n8n. Agents plan, write and publish campaigns, and partners run the whole product white labeled on their own domains.",
   },
   {
     company: "Hamurabi Apps",
-    initials: "HA",
-    logoColor: "#2EB67D",
+    logo: "/images/companies/hamurabi.jpg",
     period: "2023 - 2025",
     body: "Client work, end to end: Bubble front ends backed by Supabase, Stripe and Pix payments, and n8n automations holding the seams together. Hello Maia, Fynance, Eu Na Europa and Mult Resorts all came out of that stretch.",
   },
   {
     company: "FixaAí",
-    initials: "FA",
-    logoColor: "#E01E5A",
+    logo: "/images/companies/fixaai.jpg",
     period: "2023 - 2025",
     body: "Founded an AI flashcard product for students studying for the Brazilian vestibular and took it from zero to a thousand people studying with it. Notes go in, a deck comes out, and a spaced repetition engine decides what you see next.",
   },

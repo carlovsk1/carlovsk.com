@@ -4,22 +4,28 @@ import { EMAIL, NAV } from "@/lib/nudge";
 
 /* ---------- icons ---------- */
 
-export function Rainbow({ size = 26 }: { size?: number }) {
-  return (
-    <svg width={size} height={size * 0.68} viewBox="0 0 26 18" fill="none" aria-hidden>
-      <path d="M1.6 16.4a11.4 11.4 0 0 1 22.8 0" stroke="currentColor" strokeWidth="2.6" />
-      <path d="M6.6 16.4a6.4 6.4 0 0 1 12.8 0" stroke="currentColor" strokeWidth="2.6" />
-      <path d="M11.4 16.4a1.6 1.6 0 0 1 3.2 0" stroke="currentColor" strokeWidth="2.6" />
-    </svg>
-  );
+/* The favicon itself (src/app/icon.svg), so the tab and the nav never drift apart. */
+export function Mark({ size = 30 }: { size?: number }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src="/icon.svg" alt="" width={size} height={size} />;
 }
 
 const ICONS: Record<string, ReactNode> = {
-  home: <path d="M8 1 15 7v8H9.8v-4.4H6.2V15H1V7z" />,
-  about: (
-    <path d="M7 0h2v5.2l3.7-3.7 1.4 1.4L10.4 6.7H16v2h-5.6l3.7 3.7-1.4 1.4L9 10.1V16H7v-5.9l-3.7 3.7-1.4-1.4L5.6 8.7H0v-2h5.6L1.9 3 3.3 1.6 7 5.2z" />
+  home: (
+    <>
+      <rect x="1" y="1" width="6.2" height="6.2" rx="1.6" />
+      <rect x="8.8" y="1" width="6.2" height="6.2" rx="1.6" />
+      <rect x="1" y="8.8" width="6.2" height="6.2" rx="1.6" />
+      <rect x="8.8" y="8.8" width="6.2" height="6.2" rx="1.6" />
+    </>
   ),
-  journal: <path d="M7 16V9L1 1h4l3 4.4L11 1h4L9 9v7z" />,
+  about: (
+    <>
+      <circle cx="8" cy="4.6" r="3.4" />
+      <path d="M1.6 15.2a6.4 5.6 0 0 1 12.8 0z" />
+    </>
+  ),
+  journal: <path d="M10.6 1.6a1.4 1.4 0 0 1 2 0l1.8 1.8a1.4 1.4 0 0 1 0 2L5.2 14.6 1 15l.4-4.2z" />,
 };
 
 export function Bars() {
@@ -38,10 +44,10 @@ export function NavIcon({ name }: { name: string }) {
   );
 }
 
-export function Heart() {
+export function Mail() {
   return (
-    <svg width="13" height="12" viewBox="0 0 14 12" fill="currentColor" aria-hidden>
-      <path d="M7 12 1.2 6.5a3.4 3.4 0 0 1 4.8-4.8L7 2.7l1-1a3.4 3.4 0 0 1 4.8 4.8z" />
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" fillRule="evenodd" aria-hidden>
+      <path d="M2.6 2.8h10.8A1.6 1.6 0 0 1 15 4.4v7.2a1.6 1.6 0 0 1-1.6 1.6H2.6A1.6 1.6 0 0 1 1 11.6V4.4a1.6 1.6 0 0 1 1.6-1.6zM2.6 5.2 8 9.2l5.4-4v1.8L8 11 2.6 7z" />
     </svg>
   );
 }
@@ -80,22 +86,11 @@ export function Cursor({ color = "#e01e5a", flip = false }: { color?: string; fl
 
 /* ---------- nav ---------- */
 
-/* The canvas ruler the template runs under the nav on inner pages. */
-export function Ruler() {
-  return (
-    <div className="ruler" aria-hidden>
-      {Array.from({ length: 19 }, (_, i) => (
-        <span key={i}>{i * 100}</span>
-      ))}
-    </div>
-  );
-}
-
 export function Nav({ active }: { active: string }) {
   return (
     <header className="nav">
       <Link href="/" className="nav-logo" aria-label="Carlovsk home">
-        <Rainbow />
+        <Mark />
       </Link>
       <nav className="nav-links" aria-label="Main">
         {NAV.map((item) => (
@@ -113,9 +108,9 @@ export function Nav({ active }: { active: string }) {
       <div className="nav-right">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="avatar" src="/nudge/portrait.jpg" alt="" width={28} height={28} />
-        <a href={`mailto:${EMAIL}`} className="nav-cta">
-          <Heart />
-          Contact
+        <a href={`mailto:${EMAIL}`} className="nav-cta" aria-label="Contact">
+          <Mail />
+          <span>Contact</span>
         </a>
       </div>
     </header>
