@@ -1,0 +1,52 @@
+export const metadata = {
+  title: "A Deliberately Long Title That Has To Wrap Cleanly On A Phone Screen",
+  summary: "a local page that shows every element a post can use, so styling changes are checked in one place",
+  date: "2026-11-01",
+  project: "R.E. Cost Seg",
+  tint: "#D6E9F8",
+  icon: "/nudge/icon-target.png",
+};
+
+This page is a style reference. It only exists in development, and it shows every element a post can use. If a change to the post styles looks wrong here, it looks wrong in every post.
+
+A paragraph can carry a [link to the home page](/), some **bold text**, some *italic text* and an inline `getPosts()` call. Long words like `packages/api/src/functions/migration/phases` have to wrap without pushing the page sideways on a phone.
+
+## A second level heading
+
+Paragraphs under a heading keep the same measure. The column is about 680 pixels wide, which keeps a line between 60 and 80 characters at this size.
+
+<Aside>An aside is a sticky note. On a wide screen it sits in the right margin, next to the paragraph it follows. On a phone it sits inline.</Aside>
+
+The paragraph after an aside reads normally. The note floats beside it, so the text column never changes width. That keeps the reading line steady while the margin carries the side comment.
+
+### A third level heading
+
+An unordered list:
+
+- The first item is short.
+- The second item is longer, long enough to wrap onto a second line on a phone so the hanging indent shows.
+- The third item.
+
+An ordered list:
+
+1. Preview the run.
+2. Read the report.
+3. Apply it.
+
+> A blockquote is for a line someone said, or a rule the post is built around.
+
+<Shot
+  src="/images/projects/recs-workflows.png"
+  alt="The workflows screen in the R.E. Cost Seg admin"
+  caption="a screenshot sits in a selection frame, with a handwritten caption"
+/>
+
+A fenced code block:
+
+```ts
+export function sortPosts(posts: Post[]): Post[] {
+  return [...posts].sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+}
+```
+
+The last paragraph closes the post. After it comes the end block, with the project link and the links to the newer and older posts.
